@@ -556,6 +556,24 @@ body.mob .tsC svg{height:100%!important}
 body.mob .tb th[style*="width"]{width:auto!important}
 body.mob .ctl>*{min-width:0}
 body.mob .ctl select,body.mob .ctl .inp{max-width:100%}
+/* ---- testboard ảo: thanh công cụ, dao động ký, thư viện mạch mẫu ---- */
+.bbx .bbC button{font-size:14px;padding:6px 10px;white-space:nowrap}
+.bbx .bbT .btn{font-size:14px;padding:5px 10px}
+.bbx .bbH{font-size:15px;line-height:1.3;color:var(--muted);min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bbx .bbH b{color:#e2e8f0}
+.bbx select.inp{font-family:var(--font);font-size:14px;width:auto;padding:4px 6px}
+.bbx .vS button,.bbx .oM button{font-size:14px;padding:5px 9px}
+.bbx .dTx{margin-top:6px;font-size:16.5px;height:68px;overflow-y:auto;line-height:1.35}
+.bbx input[type=range]{width:100%;accent-color:var(--acc)}
+.bbx .osc{width:100%;height:92px;display:block;border-radius:8px;margin-top:4px}
+.bblib{columns:3;column-gap:18px;height:100%}
+.bbg{break-inside:avoid;margin:0 0 12px}
+.bbgh{font-weight:800;font-size:19px;color:var(--acc);margin:0 0 6px}
+.bbi{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:0 0 6px;color:var(--text);cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s,transform .15s}
+.bbi b{display:block;font-size:17px;color:#fff;font-weight:700}
+.bbi span{display:block;font-size:14.5px;color:var(--muted);line-height:1.3}
+.bbi:hover{border-color:var(--acc);background:var(--panel2);transform:translateX(3px)}
+body.mob .bblib{columns:1;height:auto}
 
 </style>
 </head>
@@ -614,7 +632,7 @@ body.mob .ctl select,body.mob .ctl .inp{max-width:100%}
         <ul class="bul sm">
           <li>Mô hình <b>3D</b> linh kiện: kéo để xoay</li>
           <li><b>Đồng hồ vạn năng ảo</b> (số và kim) để đo</li>
-          <li><b>Testboard ảo</b>: lắp mạch từng bước</li>
+          <li><b>Testboard ảo</b>: 24 mạch mẫu lắp từng bước</li>
           <li><b>Bắt bệnh mạch</b>: đo, phán đoán, sửa lỗi</li>
           <li>Trắc nghiệm cuối mỗi bài, chơi theo đội</li>
           <li>📝 <b>Thi trực tuyến</b> cuối mỗi bài: tự chấm, gửi điểm</li>
@@ -1860,7 +1878,7 @@ body.mob .ctl select,body.mob .ctl .inp{max-width:100%}
 
 <section class="slide" data-ch="c2" data-title="Thực hành: lắp mạch trên testboard">
   <h2 class="st"><span class="no">9.2</span>Thực hành: lắp mạch diode – transistor trên testboard</h2>
-  <div class="sb" style="top:118px"><div class="h100" data-w="bboard"></div></div>
+  <div class="sb" style="top:118px"><div class="h100" data-w="bboard" data-demo="sw"></div></div>
 </section>
 
 <section class="slide" data-ch="c2" data-title="Bài tập tính toán Bài 2">
@@ -2135,7 +2153,7 @@ body.mob .ctl select,body.mob .ctl .inp{max-width:100%}
 </section>
 
 <section class="slide" data-ch="c3" data-title="Thực hành: mạch cổng logic trên testboard">
-  <h2 class="st"><span class="no">4</span>Thực hành: lắp mạch cổng logic trên testboard <small>– chọn mạch mẫu ⑥</small></h2>
+  <h2 class="st"><span class="no">4</span>Thực hành: lắp mạch cổng logic trên testboard <small>– mạch mẫu ㉓ cổng AND, ㉔ cổng NOT</small></h2>
   <div class="sb" style="top:118px"><div class="h100" data-w="bboard" data-demo="and"></div></div>
 </section>
 
@@ -2210,7 +2228,7 @@ body.mob .ctl select,body.mob .ctl .inp{max-width:100%}
       <div class="g2 rv mt2" style="width:820px">
         <div class="card" data-tilt><h3><span class="ic">🧪</span>Đồng hồ vạn năng</h3><p class="sm">Số và kim – chọn thang, đặt que, đọc kết quả</p></div>
         <div class="card" data-tilt><h3><span class="ic">🔬</span>Bàn đo linh kiện</h3><p class="sm">20 loại linh kiện, có lỗi ẩn để luyện phán đoán</p></div>
-        <div class="card" data-tilt><h3><span class="ic">🧩</span>Testboard ảo</h3><p class="sm">Lắp tự do hoặc theo 6 mạch mẫu từng bước</p></div>
+        <div class="card" data-tilt><h3><span class="ic">🧩</span>Testboard ảo</h3><p class="sm">Lắp tự do hoặc theo 24 mạch mẫu từng bước: nháy LED, rơ le, chỉnh lưu, ổn áp, DC-DC, mạch bo máy lạnh…</p></div>
         <div class="card hl" data-tilt><h3><span class="ic">🩺</span>Bắt bệnh mạch</h3><p class="sm">6 mạch máy lạnh: đo – phán đoán – sửa chữa</p></div>
       </div>
     </div>
@@ -2270,9 +2288,34 @@ body.mob .ctl select,body.mob .ctl .inp{max-width:100%}
   </div>
 </section>
 
+<section class="slide" data-ch="c4" data-title="Thư viện mạch mẫu trên testboard ảo">
+  <h2 class="st"><span class="no">L5</span>Thư viện 24 mạch mẫu – testboard ảo <small>bấm vào một mạch để lắp ngay</small></h2>
+  <div class="sb"><div class="h100" data-w="bblib"></div></div>
+</section>
+
 <section class="slide" data-ch="c4" data-title="Testboard ảo – lắp mạch tự do">
-  <h2 class="st"><span class="no">L5</span>Testboard ảo – lắp mạch tự do và 6 mạch mẫu</h2>
-  <div class="sb" style="top:118px"><div class="h100" data-w="bboard"></div></div>
+  <h2 class="st"><span class="no">L5.1</span>Testboard ảo – lắp mạch tự do và 24 mạch mẫu</h2>
+  <div class="sb" style="top:118px"><div class="h100" data-w="bboard" data-lib="1"></div></div>
+</section>
+
+<section class="slide" data-ch="c4" data-title="Testboard: mạch nháy LED dùng IC 555">
+  <h2 class="st"><span class="no">L5.2</span>Testboard: mạch nháy LED dùng IC 555 <small>– bật nguồn để chạy</small></h2>
+  <div class="sb" style="top:118px"><div class="h100" data-w="bboard" data-demo="n555" data-auto="1"></div></div>
+</section>
+
+<section class="slide" data-ch="c4" data-title="Testboard: nguồn 5 V trên bo máy lạnh">
+  <h2 class="st"><span class="no">L5.3</span>Testboard: khối nguồn 12 V / 5 V trên bo máy lạnh</h2>
+  <div class="sb" style="top:118px"><div class="h100" data-w="bboard" data-demo="psu5" data-auto="1"></div></div>
+</section>
+
+<section class="slide" data-ch="c4" data-title="Testboard: so sánh nhiệt độ đóng rơ le máy nén">
+  <h2 class="st"><span class="no">L5.4</span>Testboard: cảm biến nhiệt + LM358 đóng rơ le máy nén</h2>
+  <div class="sb" style="top:118px"><div class="h100" data-w="bboard" data-demo="comp" data-auto="1"></div></div>
+</section>
+
+<section class="slide" data-ch="c4" data-title="Testboard: ULN2003 điều khiển rơ le, còi, LED">
+  <h2 class="st"><span class="no">L5.5</span>Testboard: ULN2003 điều khiển rơ le – còi – LED như bo dàn lạnh</h2>
+  <div class="sb" style="top:118px"><div class="h100" data-w="bboard" data-demo="uln" data-auto="1"></div></div>
 </section>
 
 <section class="slide" data-ch="c4" data-title="Quy trình tìm lỗi mạch điện tử">
@@ -3241,7 +3284,7 @@ const st=document.createElement('style');st.textContent=`
 })();
 
 /* ---- solver.js ---- */
-/* ===== Bộ giải mạch DC (phân tích nút, linh kiện tuyến tính từng đoạn) ===== */
+/* ===== Bộ giải mạch (phân tích nút, linh kiện tuyến tính từng đoạn) – DC và quá độ theo bước thời gian ===== */
 (function(){
 'use strict';
 function gauss(A,b){
@@ -3250,8 +3293,8 @@ function gauss(A,b){
     let p=i,mx=Math.abs(A[i][i]);for(let r=i+1;r<n;r++){const v=Math.abs(A[r][i]);if(v>mx){mx=v;p=r;}}
     if(mx<1e-30){A[i][i]=1e-30;}
     if(p!==i){const t=A[i];A[i]=A[p];A[p]=t;const tb=b[i];b[i]=b[p];b[p]=tb;}
-    const piv=A[i][i];
-    for(let r=i+1;r<n;r++){const f=A[r][i]/piv;if(f===0)continue;const Ar=A[r],Ai=A[i];for(let c=i;c<n;c++)Ar[c]-=f*Ai[c];b[r]-=f*b[i];}
+    const piv=A[i][i],Ai=A[i];
+    for(let r=i+1;r<n;r++){const Ar=A[r],f=Ar[i]/piv;if(f===0)continue;for(let c=i;c<n;c++)Ar[c]-=f*Ai[c];b[r]-=f*b[i];}
   }
   const x=new Array(n).fill(0);
   for(let i=n-1;i>=0;i--){let s=b[i];const Ai=A[i];for(let c=i+1;c<n;c++)s-=Ai[c]*x[c];x[i]=s/Ai[i];}
@@ -3259,20 +3302,31 @@ function gauss(A,b){
 }
 /* net: {gnd:'0', el:[...]}  — mỗi phần tử:
    R {t,a,b,r}  V {t,p,n,v,rs}  I {t,p,n,i}  D {t,a,k,vf,rs,vz}  Q {t,b,c,e,beta,pnp}
-   M {t,g,d,s,vth,ron} (MOSFET kênh N)  SW {t,a,b,on}  G {t,f,ins:[],out,vcc,gnd} (cổng logic) */
+   M {t,g,d,s,vth,ron} (MOSFET kênh N)  SW {t,a,b,on}  G {t,f,ins:[],out,vcc,gnd} (cổng logic)
+   C {t,a,b,c,v0,h} tụ (mô hình đồng hành Euler lùi, v0 = điện áp bước trước, h = bước thời gian)
+   L {t,a,b,l,i0,h} cuộn cảm   OA {t,ip,im,o,vp,vn} khuếch đại thuật toán (bão hòa 0…Vcc−1,5 V)
+   T5 {t,g1,tr,o3,r4,cv,th,ds,v8} IC 555   VSW {t,a,b,ct,rf,th,ron,vo} khóa điều khiển bằng điện áp
+   REG {t,vi,vg,vo,vref,drop} IC ổn áp tuyến tính (7805: vg = GND, LM317: vg = ADJ) */
+const NODEF={R:['a','b'],RL:['a','b'],V:['p','n'],I:['p','n'],D:['a','k'],Q:['b','c','e'],M:['g','d','s'],SW:['a','b'],C:['a','b'],L:['a','b'],
+  OA:['ip','im','o','vp','vn'],T5:['g1','tr','o3','r4','cv','th','ds','v8'],VSW:['a','b','ct','rf'],REG:['vi','vg','vo']};
 function solve(net,opt={}){
   const gnd=net.gnd||'0',map=new Map();let n=0;
   const idx=nd=>{if(nd==null||nd===gnd||nd==='0')return -1;if(!map.has(nd))map.set(nd,n++);return map.get(nd);};
   const els=net.el.filter(e=>!e.off);
-  els.forEach(e=>{['a','b','p','n','k','c','e','g','d','s','out','vcc','gnd2'].forEach(f=>{if(typeof e[f]==='string')idx(e[f]);});if(e.t==='Q')idx(e.b);if(e.ins)e.ins.forEach(idx);if(e.t==='G')idx(e.gnd);});
+  els.forEach(e=>{const F=NODEF[e.t];if(F)F.forEach(f=>{if(typeof e[f]==='string')idx(e[f]);});else ['a','b','p','n','k','c','e','g','d','s','out','vcc','gnd2'].forEach(f=>{if(typeof e[f]==='string')idx(e[f]);});
+    if(e.ins)e.ins.forEach(idx);if(e.t==='G'){idx(e.out);idx(e.vcc);idx(e.gnd);}});
   // trạng thái ban đầu
   const st=opt.state||{};
-  els.forEach((e,i)=>{const k=e.id||('#'+i);e._k=k;if(st[k]==null){st[k]=e.t==='D'?'off':e.t==='Q'?'off':e.t==='M'?'off':e.t==='G'?0:null;}if(opt.forceOff&&(e.t==='D'||e.t==='Q'||e.t==='M'))st[k]='off';});
+  els.forEach((e,i)=>{const k=e.id||('#'+i);e._k=k;if(st[k]==null){st[k]=e.t==='D'?'off':e.t==='Q'?'off':e.t==='M'?'off':e.t==='G'?0:e.t==='OA'?'lo':e.t==='T5'?(e.q0||0):e.t==='VSW'?'off':e.t==='REG'?'reg':null;}
+    if(opt.forceOff&&(e.t==='D'||e.t==='Q'||e.t==='M'))st[k]='off';});
   let V=new Array(n).fill(0);const gmin=opt.gmin||1e-12;
+  if(opt.v0){map.forEach((i,nd)=>{if(opt.v0[nd]!=null)V[i]=opt.v0[nd];});}
   const vOf=nd=>{const i=idx(nd);return i<0?0:V[i];};
-  for(let it=0;it<60;it++){
-    const A=Array.from({length:n},()=>new Float64Array(n)),B=new Float64Array(n);
-    for(let i=0;i<n;i++)A[i][i]+=gmin;
+  const A=[];for(let i=0;i<n;i++)A.push(new Float64Array(n));const B=new Float64Array(n);
+  const maxIt=opt.maxIt||60;let iters=0;
+  const usesV=!opt.v0&&els.some(e=>e.t==='G'||e.t==='OA'||e.t==='T5'); // cần điện áp nguồn của IC từ lần lặp trước
+  for(let it=0;it<maxIt;it++){iters=it+1;
+    for(let i=0;i<n;i++){A[i].fill(0);A[i][i]=gmin;}B.fill(0);
     const G=(a,b,g)=>{const i=idx(a),j=idx(b);if(i>=0)A[i][i]+=g;if(j>=0)A[j][j]+=g;if(i>=0&&j>=0){A[i][j]-=g;A[j][i]-=g;}};
     const Isrc=(into,from,cur)=>{const i=idx(into),j=idx(from);if(i>=0)B[i]+=cur;if(j>=0)B[j]-=cur;};
     const VCCS=(nIn,nOut,cA,cK,gm,off)=>{ // dòng gm*(V(cA)-V(cK)) - gm*off chảy từ nIn qua linh kiện ra nOut
@@ -3293,16 +3347,35 @@ function solve(net,opt={}){
           if(e.bc){G(e.b,e.c,1/2);} // B-C chập
           if(s==='act'&&!e.bo)VCCS(mIn,mOut,dA,dK,beta/rb,vbe);
           if(s==='sat'&&!e.bo){const rsat=e.rsat||1.5;G(mIn,mOut,1/rsat);Isrc(mIn,mOut,(e.vsat||0.12)/rsat);}
+          if(s==='sat0'&&!e.bo){G(mIn,mOut,1/(e.rsat||1.5));} // bão hòa sâu, dòng C ≈ 0: C–E như điện trở nhỏ
           break;}
         case 'M':{const on=s==='on';G(e.d,e.s,on?1/(e.ron||0.05):1e-10);diode(e.s,e.d,0.6,1,st[e._k+'bd']||'off');G(e.g,e.s,1e-12);break;}
         case 'G':{const vcc=vOf(e.vcc)-vOf(e.gnd);(e.ins||[]).forEach(x=>{G(x,e.vcc,1/40000);});
           if(vcc>3.5&&!e.dead){const hi=s===1;G(e.out,e.gnd,1/30);Isrc(e.out,e.gnd,(hi?vcc-0.25:0.1)/30);}else G(e.out,e.gnd,1e-10);break;}
         case 'RL':{G(e.a,e.b,1/e.r);break;} // cuộn rơ le
+        case 'C':{const g=e.c/e.h;G(e.a,e.b,g);Isrc(e.a,e.b,g*e.v0);break;}
+        case 'L':{const g=e.h/e.l;G(e.a,e.b,g);Isrc(e.b,e.a,e.i0);break;}
+        case 'OA':{const vcc=vOf(e.vp)-vOf(e.vn),ro=e.ro||50;G(e.ip,e.vn,1e-9);G(e.im,e.vn,1e-9);
+          if(vcc<2.5||e.dead){G(e.o,e.vn,1e-10);break;}
+          G(e.o,e.vn,1/ro);
+          if(s==='lin')VCCS(e.vn,e.o,e.ip,e.im,(e.A||2e4)/ro,0);
+          else Isrc(e.o,e.vn,(s==='hi'?vcc-1.5:0.03)/ro);
+          if(vcc>0)G(e.vp,e.vn,1/12000);break;}  // dòng tĩnh ~1 mA
+        case 'T5':{const vcc=vOf(e.v8)-vOf(e.g1);
+          G(e.v8,e.cv,1/5000);G(e.cv,e.g1,1/10000);G(e.tr,e.g1,1e-9);G(e.th,e.g1,1e-9);G(e.r4,e.g1,1e-7);G(e.v8,e.g1,1/3000);
+          if(vcc<4||e.dead){G(e.o3,e.g1,1e-10);G(e.ds,e.g1,1e-10);break;}
+          G(e.o3,e.g1,1/8);Isrc(e.o3,e.g1,(s?vcc-1.7:0.1)/8);
+          G(e.ds,e.g1,s?1e-10:1/10);break;}
+        case 'VSW':{if(s==='on'&&!e.dead){const ron=e.ron||1;G(e.a,e.b,1/ron);Isrc(e.a,e.b,(e.vo||0)/ron);}else G(e.a,e.b,1e-10);break;}
+        case 'REG':{const gs=20;if(e.rq)G(e.vi,e.vg,1/e.rq);
+          if(s==='reg')VCCS(e.vi,e.vo,e.vg,e.vo,gs,-e.vref);
+          else if(s==='drop'){G(e.vi,e.vo,gs);Isrc(e.vi,e.vo,(e.drop||2)*gs);}
+          else G(e.vi,e.vo,1e-10);break;}
       }
     }
-    V=gauss(A.map(r=>Array.from(r)),Array.from(B));
+    V=gauss(A,Array.from(B));
     // kiểm tra trạng thái
-    let ch=false;
+    let ch=false;const qOn=[];
     for(const e of els){const k=e._k,s=st[k];
       if(e.t==='D'){const vf=e.vf||0.65,rs=e.rs||1,vd=vOf(e.a)-vOf(e.k);let ns=s;
         if(s==='off'){if(vd>vf+1e-6)ns='on';else if(e.vz&&-vd>e.vz+1e-6)ns='z';}
@@ -3313,17 +3386,35 @@ function solve(net,opt={}){
         const vd=sg*(vOf(e.b)-vOf(e.e)),vce=sg*(vOf(e.c)-vOf(e.e)),ib=(vd-vbe)/rb;let ns=s;
         if(opt.forceOff||e.bo){ns='off';}
         else if(s==='off'){if(vd>vbe+1e-6)ns=vce<(e.vsat||0.12)+0.05?'sat':'act';}
-        else{if(ib<-1e-10)ns='off';else if(s==='act'&&vce<(e.vsat||0.12))ns='sat';else if(s==='sat'){const ic=(vce-(e.vsat||0.12))/(e.rsat||1.5);if(ic<0)ns='sat0';else if(ic>beta*ib)ns='act';}else if(s==='sat0'&&vce>(e.vsat||0.12)+0.05)ns='act';}
-        if(ns!==s){st[k]=ns;ch=true;}}
+        else{if(ib<-1e-10)ns='off';else if(s==='act'&&vce<(e.vsat||0.12))ns='sat';else if(s==='sat'){const ic=(vce-(e.vsat||0.12))/(e.rsat||1.5);if(ic<0)ns='sat0';else if(ic>beta*ib)ns='act';}else if(s==='sat0'&&vce>(e.vsat||0.12)+0.02)ns='sat';}
+        if(ns!==s){if(s==='off'&&ns!=='off'&&!opt.forceOff){qOn.push([vd-vbe,k,ns]);}else{st[k]=ns;ch=true;}}}
       else if(e.t==='M'){const vgs=vOf(e.g)-vOf(e.s);const ns=(vgs>(e.vth||3)&&!opt.forceOff)?'on':'off';if(ns!==s){st[k]=ns;ch=true;}
         const bd=st[k+'bd']||'off',vsd=vOf(e.s)-vOf(e.d);const nb=vsd>0.6?'on':(bd==='on'&&vsd<0.6?'off':bd);if(nb!==bd){st[k+'bd']=nb;ch=true;}}
       else if(e.t==='G'){const vcc=vOf(e.vcc)-vOf(e.gnd);const lv=(e.ins||[]).map(x=>vOf(x)-vOf(e.gnd)>(vcc>3.5?vcc*0.3:1.4)?1:0);let o=0;const a=lv[0],b=lv[1];
         switch(e.f){case 'NOT':o=a?0:1;break;case 'AND':o=a&b;break;case 'OR':o=a|b;break;case 'NAND':o=(a&b)?0:1;break;case 'NOR':o=(a|b)?0:1;break;case 'XOR':o=a^b;break;}
         if(e.stuck!=null)o=e.stuck;if(o!==s){st[k]=o;ch=true;}}
+      else if(e.t==='OA'){const vcc=vOf(e.vp)-vOf(e.vn),vt=(e.A||2e4)*(vOf(e.ip)-vOf(e.im)),hi=vcc-1.5;let ns=s;
+        if(s==='lin'){if(vt>hi+1e-3)ns='hi';else if(vt<0.03-1e-3)ns='lo';}
+        else if(s==='hi'){if(vt<hi-0.01)ns='lin';}
+        else{if(vt>0.04)ns='lin';}
+        if(ns!==s){st[k]=ns;ch=true;}}
+      else if(e.t==='T5'){const vg=vOf(e.g1),vcc=vOf(e.v8)-vg,vcv=vOf(e.cv)-vg;let q=s;
+        if(vcc<4)q=0;else if(vOf(e.r4)-vg<0.7)q=0;else if(vOf(e.tr)-vg<vcv/2)q=1;else if(vOf(e.th)-vg>vcv)q=0;
+        if(q!==s){st[k]=q;ch=true;}}
+      else if(e.t==='VSW'){const vc=vOf(e.ct)-vOf(e.rf),th=e.th||1;const ns=s==='on'?(vc<th-0.05?'off':'on'):(vc>th?'on':'off');if(ns!==s){st[k]=ns;ch=true;}}
+      else if(e.t==='REG'){const vin=vOf(e.vi)-vOf(e.vg),vio=vOf(e.vi)-vOf(e.vo),dr=e.drop||2;let ns=s;
+        if(vin<1)ns='off';
+        else if(s==='off')ns='reg';
+        else if(s==='reg'){if(vio<dr-1e-3)ns='drop';}
+        else if(s==='drop'){if(vin-dr>e.vref+1e-3)ns='reg';}
+        if(ns!==s){st[k]=ns;ch=true;}}
     }
-    if(!ch)break;
+    // nhiều transistor cùng chuyển từ tắt sang dẫn: chỉ cho transistor có điện áp vượt ngưỡng lớn nhất dẫn trước
+    // (giống thực tế: transistor nhanh hơn dẫn trước, kéo transistor kia tắt – mạch đa hài, mạch lật)
+    if(qOn.length){qOn.sort((x,y)=>y[0]-x[0]);if(ch&&qOn.length>1){/* chờ các thay đổi khác ổn định trước */}else{st[qOn[0][1]]=qOn[0][2];ch=true;}}
+    if(!ch&&!(it===0&&usesV))break;
   }
-  const res={V:{},I:{},st,nodes:map};
+  const res={V:{},I:{},st,nodes:map,iters};
   map.forEach((i,nd)=>res.V[nd]=V[i]);res.V[gnd]=0;res.V['0']=0;
   const v=nd=>res.v(nd);res.v=nd=>(nd===gnd||nd==='0'||!map.has(nd))?0:V[map.get(nd)];
   for(const e of els){const k=e._k,s=st[k];let i=0;
@@ -3331,9 +3422,15 @@ function solve(net,opt={}){
       case 'SW':i=(v(e.a)-v(e.b))*(e.on?1/(e.ron||0.02):1e-10);break;
       case 'D':{const vd=v(e.a)-v(e.k),rs=e.rs||1;i=s==='on'?(vd-(e.vf||0.65))/rs:s==='z'?-(-vd-e.vz)/rs:vd*1e-10;break;}
       case 'Q':{const P=!!e.pnp,sg=P?-1:1,vd=sg*(v(e.b)-v(e.e)),vce=sg*(v(e.c)-v(e.e)),rb=e.rb||100,vbe=e.vbe||0.65;const ib=s==='off'||e.bo?0:Math.max(0,(vd-vbe)/rb);
-        let ic=s==='act'?(e.beta||150)*ib:s==='sat'?(vce-(e.vsat||0.12))/(e.rsat||1.5):0;if(s==='sat0')ic=0;if(e.ceShort)ic+=vce/0.5;res.I[k+'.b']=ib;res.I[k+'.c']=ic;i=ic;break;}
+        let ic=s==='act'?(e.beta||150)*ib:s==='sat'?(vce-(e.vsat||0.12))/(e.rsat||1.5):0;if(s==='sat0')ic=vce/(e.rsat||1.5);if(e.ceShort)ic+=vce/0.5;res.I[k+'.b']=ib;res.I[k+'.c']=ic;res.I[k+'.vce']=vce;i=ic;break;}
       case 'M':i=(v(e.d)-v(e.s))*(s==='on'?1/(e.ron||0.05):1e-10);break;
-      case 'G':i=0;break;}
+      case 'G':i=0;break;
+      case 'C':i=e.c/e.h*((v(e.a)-v(e.b))-e.v0);break;
+      case 'L':i=e.i0+e.h/e.l*(v(e.a)-v(e.b));break;
+      case 'VSW':i=s==='on'?((v(e.a)-v(e.b))-(e.vo||0))/(e.ron||1):(v(e.a)-v(e.b))*1e-10;break;
+      case 'REG':{const gs=20;i=s==='reg'?gs*(v(e.vg)-v(e.vo)+e.vref):s==='drop'?gs*(v(e.vi)-v(e.vo)-(e.drop||2)):0;break;}
+      case 'OA':{const ro=e.ro||50,vcc=v(e.vp)-v(e.vn);const tgt=s==='lin'?(e.A||2e4)*(v(e.ip)-v(e.im)):s==='hi'?vcc-1.5:0.03;i=(tgt-(v(e.o)-v(e.vn)))/ro;break;}
+      case 'T5':i=st[k];break;}
     res.I[k]=i;}
   return res;
 }
@@ -3375,16 +3472,17 @@ window.fmtDMM=fmtDMM;
 /* ---------- DMM ---------- */
 function DMM(host,opt={}){
   const st={mode:opt.mode||'off',ri:opt.ri||0,shown:{txt:'',unit:''},val:null,acc:0,beep:false};
+  const gid='g'+(DMM._n=(DMM._n||0)+1);
   const box=h('div',{class:'dmmw',style:'display:flex;flex-direction:column;align-items:center;gap:6px;height:100%'});
   box.innerHTML=`<svg viewBox="0 0 300 470" style="height:${opt.h||'64%'};max-width:100%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))">
-   <defs><linearGradient id="hol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient><radialGradient id="kn" cx=".4" cy=".35"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#111827"/></radialGradient></defs>
-   <rect x="4" y="4" width="292" height="462" rx="34" fill="url(#hol)"/><rect x="20" y="20" width="260" height="430" rx="22" fill="#2a2f37"/>
+   <defs><linearGradient id="hol${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient><radialGradient id="kn${gid}" cx=".4" cy=".35"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#111827"/></radialGradient></defs>
+   <rect x="4" y="4" width="292" height="462" rx="34" fill="url(#hol${gid})"/><rect x="20" y="20" width="260" height="430" rx="22" fill="#2a2f37"/>
    <text x="150" y="44" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="800" letter-spacing="2">DIGITAL MULTIMETER</text>
    <rect x="34" y="54" width="232" height="104" rx="8" fill="#0c0f12"/><rect x="40" y="60" width="220" height="92" rx="5" fill="#b9c8a7"/>
    <g class="lcd7"></g><text class="lcdU" x="252" y="146" text-anchor="end" font-size="14" font-weight="800" fill="#1d2616"></text><text class="lcdM" x="48" y="76" font-size="11" font-weight="800" fill="#1d2616"></text>
    <circle cx="150" cy="282" r="96" fill="#1f2329" stroke="#3b4048" stroke-width="2"/>
    ${Object.keys(DF).map(k=>{const a=(DF[k].a-90)*Math.PI/180;return `<text class="dl" data-m="${k}" x="${150+112*Math.cos(a)}" y="${287+112*Math.sin(a)}" text-anchor="middle" font-size="15" font-weight="800" fill="#e5e7eb" style="cursor:pointer">${DF[k].n}</text>`;}).join('')}
-   <g class="knob" style="transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform-origin:150px 282px"><circle cx="150" cy="282" r="66" fill="url(#kn)" stroke="#000" stroke-width="2"/><rect x="141" y="208" width="18" height="148" rx="9" fill="#374151"/><path d="M150,212 l-8,16 h16z" fill="#fbbf24"/></g>
+   <g class="knob" style="transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform-origin:150px 282px"><circle cx="150" cy="282" r="66" fill="url(#kn${gid})" stroke="#000" stroke-width="2"/><rect x="141" y="208" width="18" height="148" rx="9" fill="#374151"/><path d="M150,212 l-8,16 h16z" fill="#fbbf24"/></g>
    <circle cx="62" cy="420" r="15" fill="#111" stroke="#ef4444" stroke-width="4"/><text x="62" y="398" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="800">10A</text>
    <circle class="jk-black" cx="150" cy="420" r="15" fill="#111" stroke="#9ca3af" stroke-width="4"/><text x="150" y="398" text-anchor="middle" fill="#e5e7eb" font-size="12" font-weight="800">COM</text>
    <circle class="jk-red" cx="238" cy="420" r="15" fill="#111" stroke="#ef4444" stroke-width="4"/><text x="238" y="398" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="800">VΩmA</text></svg>
@@ -4308,7 +4406,7 @@ W.rect=function(el){
     $('#rcT',el).innerHTML=(half?'Chỉ <b>nửa chu kỳ dương</b> qua được diode. ':'<b>Cả hai nửa chu kỳ</b> đều được nắn: nửa dương D2–D3 dẫn (vàng), nửa âm D4–D1 dẫn (tím). ')+(C?'Có tụ: diode chỉ dẫn trong khoảnh khắc nạp tụ; phần còn lại tụ xả qua tải (xanh lá). ΔU ≈ I/(f·C) với f = '+(half?'50':'100')+' Hz.':'Không có tụ: điện áp ra <b>đập mạch</b> mạnh.');}
   $$('select,input',el).forEach(i=>i.addEventListener('input',()=>{dirty=true;}));
   let ph=0;const flow=UI.flow([pA,pB,pD].filter(Boolean));
-  U.anim(el,(t,dt)=>{if(dirty){simulate();dirty=false;}if(!sim||!sc.fit())return;ph=(ph+dt*.35)%1;const n=sim.rec.length,ci=Math.floor(ph*n),cur=sim.rec[ci];
+  U.anim(el,(t,dt)=>{if(dirty){simulate();dirty=false;}if(!sim||!sc.fit())return;ph=(ph+dt*.35)%1;const n=sim.rec.length,ci=Math.floor(ph*n),cur=sim.rec[ci];if(!cur)return;
     const ctx=sc.ctx;ctx.clearRect(0,0,sc.w,sc.h);const ax=UI.axes(ctx,sc.w,sc.h,{x0:0,x1:40,y0:-18,y1:18,xt:[0,10,20,30,40],yt:[-15,-10,-5,0,5,10,15],xl:'t (ms)',yl:'U (V)',pad:{l:50,b:42}});
     UI.line(ctx,sim.rec.map((r,k)=>[ax.X(k/n*40),ax.Y(r.vi)]),'rgba(251,191,36,.55)',2.5);UI.line(ctx,sim.rec.map((r,k)=>[ax.X(k/n*40),ax.Y(r.vo)]),'#22d3ee',4);
     UI.line(ctx,[[ax.X(ph*40),ax.p.t],[ax.X(ph*40),ax.p.t+ax.ph]],'rgba(255,255,255,.6)',1.5,[4,4]);UI.txt(ctx,'U1 (vào)',ax.p.l+8,ax.p.t+18,'#fbbf24',14);UI.txt(ctx,'U2 (ra)',ax.p.l+90,ax.p.t+18,'#22d3ee',14);
@@ -5044,204 +5142,712 @@ W.miniBench=function(el){
 })();
 
 /* ---- breadboard.js ---- */
-/* ===== Testboard (breadboard) ảo: lắp mạch tự do, mạch mẫu từng bước, đo bằng đồng hồ ===== */
+/* ===== Testboard (breadboard) ảo: lắp mạch tự do + thư viện mạch mẫu lắp từng bước.
+   Mô phỏng quá độ theo thời gian thực (tụ điện, cuộn rơ le, biến áp AC, IC 555, op-amp, ULN2003, module DC-DC),
+   đồng hồ vạn năng và dao động ký mini ===== */
 (function(){
 'use strict';
-const {$,$$,h,dec,si,clamp}=U;
+const {$,$$,dec,si,clamp}=U;
 const P=28,X0=62,COLS=30;
 const RY={tp:34,tn:62,a:116,b:144,c:172,d:200,e:228,f:290,g:318,h:346,i:374,j:402,bn:456,bp:484};
-const ROWS=['a','b','c','d','e','f','g','h','i','j'];
+const ROWS=['a','b','c','d','e','f','g','h','i','j'],ALLR=['tp','tn','bn','bp',...ROWS];
 const xOf=c=>X0+(c-1)*P;
-function parseH(hid){const m=hid.match(/^(tp|tn|bp|bn|[a-j])(\d+)$/);return m?{r:m[1],c:+m[2]}:null;}
+function parseH(hid){const m=/^(tp|tn|bp|bn|[a-j])(\d+)$/.exec(hid||'');return m&&+m[2]>=1&&+m[2]<=COLS?{r:m[1],c:+m[2]}:null;}
 function posH(hid){const p=parseH(hid);return{x:xOf(p.c),y:RY[p.r]};}
 function nodeOf(hid){const p=parseH(hid);if(!p)return null;if(p.r==='tp'||p.r==='bp')return'VP';if(p.r==='tn'||p.r==='bn')return'0';return('abcde'.includes(p.r)?'T':'B')+p.c;}
-const hole=(r,c)=>r+c;
-const RV=[100,220,330,470,1000,2200,4700,10000,47000,100000];
+const ohm=v=>si(v,'Ω',3);
+window.bandsOf=window.bandsOf||(v=>{const DIG=['black','brown','red','orange','yellow','green','blue','violet','grey','white'];const e=Math.floor(Math.log10(v))-1;const d=Math.round(v/Math.pow(10,e));return[DIG[Math.floor(d/10)],DIG[d%10],DIG[e]||'gold','gold'];});
+const RV=[100,220,330,470,1000,2200,4700,10000,22000,47000,100000];
+const CVS=[10,47,100,470,1000];
 const LEDC={red:['Đỏ','#ef4444',1.9],yellow:['Vàng','#facc15',2.0],green:['Xanh lá','#22c55e',2.1],blue:['Xanh dương','#3b82f6',3.0],white:['Trắng','#f8fafc',3.0]};
-const ICS={'7408':{f:'AND',g:[[1,2,3],[4,5,6],[10,9,8],[13,12,11]]},'7432':{f:'OR',g:[[1,2,3],[4,5,6],[10,9,8],[13,12,11]]},'7400':{f:'NAND',g:[[1,2,3],[4,5,6],[10,9,8],[13,12,11]]},
-  '7486':{f:'XOR',g:[[1,2,3],[4,5,6],[10,9,8],[13,12,11]]},'7402':{f:'NOR',g:[[2,3,1],[5,6,4],[8,9,10],[11,12,13]]},'7404':{f:'NOT',g:[[1,2],[3,4],[5,6],[9,8],[11,10],[13,12]]}};
-const TOOLS=[['sel','👆 Chọn / bấm'],['wire','〰 Dây nối'],['R','Ⓡ Điện trở'],['LED','💡 LED'],['D','▶| Diode'],['Z','⚡ Zener 5V1'],['NPN','🔺 NPN C1815'],['PNP','🔻 PNP A1015'],['POT','🎛 Biến trở'],['NTC','🌡 NTC 10k'],['LDR','☀ LDR'],['BTN','🔘 Nút nhấn'],['CAP','🔋 Tụ hóa'],['BUZ','🔔 Còi'],['MOT','🌀 Quạt DC'],['IC','⬛ IC số'],['probe','🩺 Que đo'],['del','🗑 Xóa']];
-const NPIN={R:2,LED:2,D:2,Z:2,NPN:3,PNP:3,POT:3,NTC:2,LDR:2,BTN:2,CAP:2,BUZ:2,MOT:2,IC:14,wire:2};
+const G4=[[1,2,3],[4,5,6],[10,9,8],[13,12,11]];
+const LOGIC={'7408':['AND',G4],'7432':['OR',G4],'7400':['NAND',G4],'7486':['XOR',G4],'7402':['NOR',[[2,3,1],[5,6,4],[8,9,10],[11,12,13]]],'7404':['NOT',[[1,2],[3,4],[5,6],[9,8],[11,10],[13,12]]]};
+const ICN={NE555:8,LM358:8,ULN2003:16};const icN=ic=>ICN[ic]||14;
+const ICL={NE555:['GND','TRG','OUT','RST','CV','THR','DIS','VCC'],LM358:['OUT1','IN1−','IN1+','GND','IN2+','IN2−','OUT2','VCC'],
+  ULN2003:['IN1','IN2','IN3','IN4','IN5','IN6','IN7','GND','COM','O7','O6','O5','O4','O3','O2','O1']};
+const ICD={'7408':'4 cổng AND','7432':'4 cổng OR','7400':'4 cổng NAND','7486':'4 cổng XOR','7402':'4 cổng NOR','7404':'6 cổng NOT',NE555:'IC định thời 555',LM358:'2 op-amp (so sánh)',ULN2003:'7 khóa Darlington'};
+const REGS={'7805':{pl:['IN','GND','OUT'],vref:5,drop:2,rq:2400},'LM317':{pl:['ADJ','OUT','IN'],vref:1.25,drop:1.8}};
+const RLYS={12:{r:400,l:.3},5:{r:70,l:.05}};
+const TFV=12*Math.SQRT2;
 const WCOL=['#ef4444','#111827','#22c55e','#f59e0b','#3b82f6','#e5e7eb','#a855f7'];
-/* ---------- mạch mẫu ---------- */
-const DEMOS={
- led:{n:'① LED + điện trở hạn dòng',v:9,steps:[
-  [{t:'R',h:['tp8','a8'],v:470},'Cắm điện trở <b>470 Ω</b>: một chân vào thanh nguồn <b class="bad">(+)</b>, chân kia vào lỗ <b>a8</b>.'],
-  [{t:'LED',h:['c8','c10'],col:'red'},'Cắm LED đỏ: <b>chân dài (Anốt)</b> vào c8 (cùng hàng dọc với điện trở), chân ngắn vào c10.'],
-  [{t:'wire',h:['a10','tn10'],col:1},'Nối dây đen từ a10 về thanh nguồn <b>(−)</b>. Mạch đã khép kín.'],
-  [null,'Bật nguồn 9 V → LED sáng. Đo: U<sub>LED</sub> (đỏ b8, đen b10) ≈ 1,9 V; U<sub>R</sub> ≈ 7,1 V; I = 7,1/470 ≈ 15 mA.']]},
- div:{n:'② Mạch phân áp 2 điện trở',v:12,steps:[
-  [{t:'R',h:['tp12','a12'],v:10000},'R1 = <b>10 kΩ</b> từ thanh (+) xuống a12.'],
-  [{t:'R',h:['c12','c16'],v:4700},'R2 = <b>4,7 kΩ</b> nằm ngang từ c12 sang c16.'],
-  [{t:'wire',h:['a16','tn16'],col:1},'Dây đen từ a16 về thanh (−).'],
-  [null,'Bật nguồn 12 V. Đo U<sub>ra</sub> (đỏ d12, đen thanh −) ≈ 12·4,7/14,7 = 3,84 V. Đổi R2 để thấy U<sub>ra</sub> thay đổi.']]},
- sw:{n:'③ Transistor làm công tắc điện tử',v:12,steps:[
+const PL={NPN:['E','C','B'],PNP:['E','C','B'],POT:['1','W','3'],BR:['+','~','~','−'],BUCK:['IN+','IN−','OUT−','OUT+'],BOOST:['IN+','IN−','OUT−','OUT+'],RLY:['C1','C2','COM','NO','NC']};
+const NP={POT:3,NPN:3,PNP:3,REG:3,BR:4,BUCK:4,BOOST:4,RLY:5};
+const TWO=['wire','R','NTC','LDR','CAP','LED','D','Z','BTN','BNC','SW','BUZ','MOT','LAMP','TF'];
+const CATS=[['🧰 Dây & đo',['sel','wire','probe','del']],['Ⓡ Thụ động',['R','POT','NTC','LDR','CAP']],['🔺 Bán dẫn',['LED','D','Z','NPN','PNP','BR']],
+  ['⬛ IC',['IC','REG']],['🔘 Điều khiển & tải',['BTN','BNC','SW','RLY','BUZ','MOT','LAMP']],['🔌 Nguồn',['TF','BUCK','BOOST']]];
+const TN={sel:'👆 Chọn / bấm',wire:'〰 Dây nối',probe:'🩺 Que đo',del:'🗑 Xóa',R:'Điện trở',POT:'Biến trở 10k',NTC:'NTC 10k',LDR:'Quang trở LDR',CAP:'Tụ hóa',
+  LED:'LED',D:'Diode 1N4007',Z:'Zener 5V1',NPN:'NPN C1815',PNP:'PNP A1015',BR:'Cầu diode',IC:'IC',REG:'IC ổn áp',BTN:'Nút nhấn',BNC:'Nút thường đóng',SW:'Công tắc gạt',
+  RLY:'Rơ le',BUZ:'Còi chip',MOT:'Quạt DC',LAMP:'Bóng đèn 12V',TF:'Biến áp 12V~',BUCK:'Giảm áp LM2596',BOOST:'Tăng áp MT3608'};
+const HINT={sel:'Bấm/giữ <b>nút nhấn</b>, gạt <b>công tắc</b>; bấm vào linh kiện để xem thông số. Di chuột lên lỗ để thấy các lỗ nối thông nhau.',
+  wire:'Bấm lỗ đầu, rồi lỗ cuối của dây.',probe:'Bấm lỗ cần đo: que <b style="color:#ef4444">đỏ</b> trước, que đen sau (tự đổi). Thang A: bấm vào một <b>dây nối</b> để mắc ampe kế nối tiếp.',
+  del:'Bấm vào linh kiện / dây để xóa.',R:'Bấm 2 lỗ cho 2 chân điện trở.',NTC:'Bấm 2 lỗ – nhiệt độ chỉnh ở bảng bên phải.',LDR:'Bấm 2 lỗ – ánh sáng chỉnh ở bảng bên phải.',
+  CAP:'Bấm lỗ cực <b>(+)</b> trước, rồi cực (−) (vạch trắng).',LED:'Bấm lỗ chân dài (<b>Anốt</b>) trước, rồi chân ngắn (Katốt).',D:'Bấm Anốt trước, rồi Katốt (vạch).',Z:'Bấm Anốt trước, Katốt (vạch) sau.',
+  NPN:'Bấm lỗ chân E – tự cắm E, C, B vào 3 cột liền nhau (⇄ để lật).',PNP:'Bấm lỗ chân E – tự cắm E, C, B vào 3 cột liền nhau (⇄ để lật).',POT:'Bấm lỗ chân 1 – tự cắm 3 chân liền nhau.',
+  BR:'Bấm lỗ chân (+): các chân + ~ ~ − liền nhau.',IC:'Bấm một lỗ ở <b>hàng e</b>: IC bắc qua rãnh giữa, chân 1 ở hàng f bên trái.',REG:'Bấm lỗ chân đầu – 7805: IN, GND, OUT; LM317: ADJ, OUT, IN.',
+  BTN:'Bấm 2 lỗ. Dùng công cụ Chọn để <b>nhấn giữ</b>.',BNC:'Nút thường đóng (STOP): nhấn thì <b>hở</b> mạch.',SW:'Bấm 2 lỗ. Dùng công cụ Chọn để <b>gạt</b> ON/OFF.',
+  RLY:'Bấm lỗ chân C1: C1 – C2 (cuộn dây), COM, NO (thường hở), NC (thường đóng).',BUZ:'Bấm cực (+) trước.',MOT:'Bấm cực (+) trước.',LAMP:'Bấm 2 lỗ.',
+  TF:'Bấm 2 lỗ cho 2 đầu cuộn thứ cấp 12 V~ (cách ly với nguồn DC). Biến áp có điện khi bật nguồn.',BUCK:'Bấm lỗ chân IN+: IN+ IN− OUT− OUT+.',BOOST:'Bấm lỗ chân IN+: IN+ IN− OUT− OUT+.'};
+/* ---------------- THƯ VIỆN MẠCH MẪU ---------------- */
+const GROUPS=[['base','🧪 Cơ bản'],['osc','💫 Dao động – nháy LED'],['rly','🔁 Rơ le – điều khiển'],['pwr','🔋 Nguồn – chỉnh lưu – ổn áp'],['ac','❄️ Mạch trong bo máy lạnh'],['dig','🔢 Số – logic']];
+const R_=(a,b,v)=>({t:'R',h:[a,b],v}),Wr=(a,b,col)=>({t:'wire',h:[a,b],col});
+const DL=[
+{k:'led',g:'base',n:'LED + điện trở hạn dòng',d:'Tính R hạn dòng, đo U và I của LED',v:9,steps:[
+  [R_('tp8','a8',470),'Cắm điện trở <b>470 Ω</b>: một chân vào thanh nguồn <b class="bad">(+)</b>, chân kia vào lỗ <b>a8</b>.'],
+  [{t:'LED',h:['c8','c10'],col:'red'},'Cắm LED đỏ: <b>chân dài (Anốt)</b> vào c8 (cùng cột với điện trở), chân ngắn vào c10.'],
+  [Wr('a10','tn10',1),'Nối dây đen từ a10 về thanh nguồn <b>(−)</b>. Mạch đã khép kín.'],
+  [null,'Bật nguồn 9 V → LED sáng. Đo: U<sub>LED</sub> (đỏ b8, đen b10) ≈ 1,9 V; U<sub>R</sub> ≈ 7,1 V; I = 7,1/470 ≈ 15 mA. Thử bỏ điện trở, nối thẳng LED vào nguồn để thấy LED cháy.']]},
+{k:'div',g:'base',n:'Mạch phân áp 2 điện trở',d:'Chia điện áp, kiểm chứng U = E·R2/(R1+R2)',v:12,meas:{red:'d12',black:'tn20'},steps:[
+  [R_('tp12','a12',10000),'R1 = <b>10 kΩ</b> từ thanh (+) xuống a12.'],
+  [R_('c12','c16',4700),'R2 = <b>4,7 kΩ</b> nằm ngang từ c12 sang c16.'],
+  [Wr('a16','tn16',1),'Dây đen từ a16 về thanh (−).'],
+  [null,'Bật nguồn 12 V. Que đo đã gắn: U<sub>ra</sub> ≈ 12·4,7/14,7 = <b>3,84 V</b>. Đổi R2 hoặc nguồn để thấy U<sub>ra</sub> thay đổi theo công thức.']]},
+{k:'zen',g:'base',n:'Ổn áp Zener 5,1 V',d:'Điện áp ra gần như không đổi khi nguồn thay đổi',v:12,meas:{red:'b6',black:'tn8'},steps:[
+  [R_('tp6','a6',330),'Điện trở hạn dòng <b>330 Ω</b> từ (+) xuống a6.'],
+  [{t:'Z',h:['c4','c6']},'Zener 5,1 V phân cực <b>ngược</b>: Katốt (vạch) vào c6, Anốt vào c4.'],
+  [Wr('a4','tn4',1),'Dây đen từ a4 về (−).'],
+  [R_('d6','d9',1000),'Tải 1 kΩ từ d6 sang d9.'],
+  [{t:'LED',h:['c9','c11'],col:'yellow'},'LED vàng báo nguồn: Anốt c9, Katốt c11.'],
+  [Wr('a11','tn11',1),'Dây đen từ a11 về (−).'],
+  [null,'Bật nguồn 12 V: điện áp tại b6 ≈ <b>5,1 V</b>. Đổi nguồn 9 V / 12 V – điện áp ra gần như không đổi, phần chênh lệch rơi trên điện trở 330 Ω.']]},
+{k:'cap',g:'base',n:'Nạp – xả tụ điện (đèn tắt từ từ)',d:'Quan sát đường cong nạp/xả RC trên dao động ký',v:9,meas:{red:'e6',black:'e9'},steps:[
+  [{t:'SW',h:['tp3','a3']},'Cắm <b>công tắc gạt</b> từ thanh (+) xuống a3 – dùng để nạp tụ.'],
+  [R_('b3','b6',100),'Điện trở nạp <b>100 Ω</b> từ b3 sang b6 (hạn chế dòng nạp ban đầu).'],
+  [{t:'CAP',h:['d6','d9'],c:1000},'Tụ hóa <b>1000 µF</b>: cực (+) vào d6, cực (−) (vạch trắng) vào d9.'],
+  [Wr('a9','tn9',1),'Dây đen nối cực (−) của tụ (a9) về thanh (−).'],
+  [R_('c6','c11',1000),'Điện trở xả <b>1 kΩ</b> từ c6 sang c11.'],
+  [{t:'LED',h:['a11','a13'],col:'green'},'LED xanh: Anốt a11, Katốt a13.'],
+  [Wr('b13','tn13',1),'Dây đen từ b13 về (−).'],
+  [null,'Que đo đã gắn vào 2 cực tụ. Bật nguồn 9 V, <b>gạt công tắc ON</b>: tụ nạp nhanh (τ = 100 Ω·1000 µF = 0,1 s) → LED sáng. Gạt <b>OFF</b>: tụ xả qua 1 kΩ + LED (τ ≈ 1 s) → LED <b>tắt dần</b>. Xem đường cong nạp – xả trên dao động ký.']]},
+{k:'sw',g:'base',n:'Transistor làm công tắc điện tử',d:'Nhấn nút → I<sub>B</sub> → transistor bão hòa → LED sáng',v:12,steps:[
   [{t:'NPN',h:['c18','c19','c20']},'Cắm transistor <b>C1815</b> (mặt chữ quay về phía em): E → c18, C → c19, B → c20.'],
-  [{t:'wire',h:['a18','tn18'],col:1},'Dây đen nối cực <b>E</b> (a18) về thanh (−).'],
-  [{t:'R',h:['tp23','a23'],v:1000},'Điện trở tải <b>1 kΩ</b> từ thanh (+) xuống a23.'],
+  [Wr('a18','tn18',1),'Dây đen nối cực <b>E</b> (a18) về thanh (−).'],
+  [R_('tp23','a23',1000),'Điện trở tải <b>1 kΩ</b> từ thanh (+) xuống a23.'],
   [{t:'LED',h:['b23','b19'],col:'green'},'LED xanh lá: Anốt vào b23, Katốt vào b19 (cực C).'],
-  [{t:'R',h:['e20','f20'],v:10000},'Điện trở bazơ <b>R<sub>B</sub> = 10 kΩ</b> bắc qua rãnh giữa: e20 → f20.'],
-  [{t:'BTN',h:['h20','h22']},'Nút nhấn nối f20-hàng dưới (h20) với h22.'],
-  [{t:'wire',h:['j22','bp22'],col:0},'Dây đỏ từ j22 lên thanh (+) phía dưới.'],
-  [null,'Bật nguồn, <b>bấm nút</b> (công cụ Chọn) → có I<sub>B</sub> → transistor dẫn bão hòa → LED sáng. Đo U<sub>BE</sub> ≈ 0,7 V; U<sub>CE</sub> ≈ 0,1 V.']]},
- fan:{n:'④ Cảm biến nhiệt bật quạt (NTC)',v:12,steps:[
+  [R_('e20','f20',10000),'Điện trở bazơ <b>R<sub>B</sub> = 10 kΩ</b> bắc qua rãnh giữa: e20 → f20.'],
+  [{t:'BTN',h:['h20','h22']},'Nút nhấn nối cột 20 (hàng dưới) với h22.'],
+  [Wr('j22','bp22',0),'Dây đỏ từ j22 lên thanh (+) phía dưới.'],
+  [null,'Bật nguồn, <b>nhấn giữ nút</b> (công cụ Chọn) → có I<sub>B</sub> → transistor dẫn bão hòa → LED sáng. Đo U<sub>BE</sub> ≈ 0,7 V; U<sub>CE</sub> ≈ 0,1 V.']]},
+{k:'ldr',g:'base',n:'Đèn tự sáng khi trời tối (LDR)',d:'Quang trở + transistor: tối thì đèn sáng',v:9,init:{L:85},steps:[
+  [R_('tp4','a4',47000),'Điện trở <b>47 kΩ</b> từ (+) xuống a4.'],
+  [{t:'LDR',h:['d4','d7']},'Quang trở <b>LDR</b> từ d4 sang d7 – cùng 47 kΩ tạo cầu phân áp.'],
+  [Wr('a7','tn7',1),'Dây đen a7 về (−).'],
+  [{t:'NPN',h:['c8','c9','c10']},'Transistor C1815: E → c8, C → c9, B → c10.'],
+  [R_('b4','b10',10000),'R<sub>B</sub> <b>10 kΩ</b> nối điểm phân áp (b4) tới cực B (b10).'],
+  [Wr('a8','tn8',1),'Cực E (a8) về (−).'],
+  [R_('tp12','a12',470),'Điện trở <b>470 Ω</b> từ (+) xuống a12.'],
+  [{t:'LED',h:['d12','d9'],col:'white'},'LED trắng: Anốt d12, Katốt d9 (cực C).'],
+  [null,'Bật nguồn 9 V. Kéo thanh <b>Ánh sáng</b> xuống thấp (trời tối): R<sub>LDR</sub> tăng → U<sub>B</sub> &gt; 0,65 V → transistor dẫn → <b>đèn sáng</b>. Trời sáng: R<sub>LDR</sub> nhỏ → đèn tắt. Ứng dụng: đèn đường, đèn sân vườn tự động.']]},
+{k:'delay',g:'base',n:'Mạch trễ tắt đèn (đèn cầu thang)',d:'Nhấn nút, đèn còn sáng vài giây nhờ tụ xả',v:9,steps:[
+  [Wr('tp3','a3',0),'Dây đỏ từ (+) xuống a3.'],
+  [{t:'BTN',h:['c3','c5']},'Nút nhấn từ c3 sang c5.'],
+  [R_('b5','b8',100),'Điện trở <b>100 Ω</b> từ b5 sang b8 (hạn dòng nạp tụ).'],
+  [{t:'CAP',h:['c8','c10'],c:100},'Tụ <b>100 µF</b>: (+) c8, (−) c10.'],
+  [Wr('a10','tn10',1),'Cực (−) của tụ về (−).'],
+  [R_('d8','d13',47000),'Điện trở <b>47 kΩ</b> từ d8 sang d13 – tụ xả qua điện trở này vào cực B.'],
+  [{t:'NPN',h:['c11','c12','c13']},'Transistor C1815: E → c11, C → c12, B → c13.'],
+  [Wr('a11','tn11',1),'Cực E về (−).'],
+  [R_('tp15','a15',470),'Điện trở <b>470 Ω</b> từ (+) xuống a15.'],
+  [{t:'LED',h:['b15','b12'],col:'yellow'},'LED vàng: Anốt b15, Katốt b12 (cực C).'],
+  [null,'Bật nguồn 9 V, <b>nhấn nút rồi thả</b>: tụ nạp đầy tức thì, sau đó xả chậm qua 47 kΩ vào cực B (τ = 47 kΩ × 100 µF ≈ 4,7 s) → đèn còn sáng vài giây rồi <b>tắt dần</b>. Tăng C hoặc R → thời gian trễ dài hơn.']]},
+{k:'astable',g:'osc',n:'Đa hài 2 transistor – LED nháy luân phiên',d:'Mạch dao động kinh điển: 2 transistor thay nhau dẫn',v:9,meas:{red:'e7',black:'tn20'},steps:[
+  [{t:'NPN',h:['c6','c7','c8']},'Transistor Q1 (C1815): E → c6, C → c7, B → c8.'],
+  [{t:'NPN',h:['c13','c12','c11']},'Transistor Q2 cắm <b>quay ngược</b>: B → c11, C → c12, E → c13 (để cực B, C của 2 transistor nằm gần nhau).'],
+  [Wr('a6','tn6',1),'Cực E của Q1 về (−).'],
+  [Wr('a13','tn13',1),'Cực E của Q2 về (−).'],
+  [R_('tp4','a4',470),'Điện trở tải Q1: <b>470 Ω</b> từ (+) xuống a4.'],
+  [{t:'LED',h:['d4','d7'],col:'red'},'LED1 (đỏ): Anốt d4, Katốt d7 (cực C của Q1).'],
+  [R_('tp16','a16',470),'Điện trở tải Q2: <b>470 Ω</b> từ (+) xuống a16.'],
+  [{t:'LED',h:['d16','d12'],col:'green'},'LED2 (xanh): Anốt d16, Katốt d12 (cực C của Q2).'],
+  [R_('tp8','a8',22000),'Điện trở định thiên <b>R<sub>B1</sub> = 22 kΩ</b> từ (+) xuống B của Q1 (a8).'],
+  [R_('tp11','a11',22000),'<b>R<sub>B2</sub> = 22 kΩ</b> từ (+) xuống B của Q2 (a11).'],
+  [{t:'CAP',h:['b7','b11'],c:47},'Tụ hồi tiếp <b>C1 = 47 µF</b>: (+) vào C của Q1 (b7), (−) vào B của Q2 (b11).'],
+  [{t:'CAP',h:['e12','e8'],c:47},'Tụ <b>C2 = 47 µF</b>: (+) vào C của Q2 (e12), (−) vào B của Q1 (e8).'],
+  [null,'Bật nguồn 9 V: hai transistor <b>thay nhau dẫn – tắt</b>, 2 LED nháy luân phiên. Chu kỳ T ≈ 1,4·R<sub>B</sub>·C ≈ 1,4 × 22 kΩ × 47 µF ≈ 1,4 s. Que đo gắn ở cực C của Q1: dao động ký hiện <b>xung vuông</b>.']]},
+{k:'n555',g:'osc',n:'IC 555 – mạch nháy LED',d:'Dao động đa hài dùng NE555, chỉnh tần số bằng R, C',v:9,meas:{red:'a16',black:'tn20'},steps:[
+  [{t:'IC',h:['e10'],ic:'NE555'},'Cắm IC <b>NE555</b> bắc qua rãnh giữa, khấc bên trái: chân 1–4 ở hàng f (cột 10–13), chân 8–5 ở hàng e (cột 10–13).'],
+  [Wr('a10','tp10',0),'Chân 8 (V<sub>CC</sub>) nối (+).'],
+  [Wr('j10','bn10',1),'Chân 1 (GND) nối (−).'],
+  [Wr('j13','bp13',0),'Chân 4 (RESET) nối (+) – cho phép IC hoạt động.'],
+  [R_('tp11','a11',10000),'<b>R<sub>A</sub> = 10 kΩ</b> từ (+) xuống chân 7 (DIS).'],
+  [Wr('d12','d16',3),'Đưa chân 6 (THR, cột 12) sang cột 16.'],
+  [R_('b11','b16',47000),'<b>R<sub>B</sub> = 47 kΩ</b> từ chân 7 (b11) sang cột 16.'],
+  [Wr('c12','i11',4),'Nối chân 6 (THR) với chân 2 (TRIG, cột 11 hàng dưới).'],
+  [{t:'CAP',h:['c16','c18'],c:10},'Tụ định thời <b>C = 10 µF</b>: (+) c16, (−) c18.'],
+  [Wr('a18','tn18',1),'Cực (−) của tụ về (−).'],
+  [R_('h12','h16',470),'Từ chân 3 (OUT, h12) qua điện trở <b>470 Ω</b> sang cột 16 dưới.'],
+  [{t:'LED',h:['g16','g19'],col:'red'},'LED1 đỏ: Anốt g16, Katốt g19 – sáng khi OUT = 1.'],
+  [Wr('j19','bn19',1),'Katốt LED1 về (−).'],
+  [R_('bp22','j22',470),'Điện trở <b>470 Ω</b> từ (+) dưới lên j22.'],
+  [{t:'LED',h:['i22','i12'],col:'green'},'LED2 xanh: Anốt i22, Katốt i12 (chân 3) – sáng khi OUT = 0.'],
+  [null,'Bật nguồn 9 V: tụ nạp qua R<sub>A</sub>+R<sub>B</sub> tới ⅔V<sub>CC</sub> rồi xả qua R<sub>B</sub> về ⅓V<sub>CC</sub> → chân 3 đảo mức liên tục, 2 LED nháy luân phiên, f = 1,44/((R<sub>A</sub>+2R<sub>B</sub>)·C) ≈ 1,4 Hz. Que đo gắn trên tụ: điện áp <b>răng cưa 3 V ↔ 6 V</b>.']]},
+{k:'relay',g:'rly',n:'Transistor đóng ngắt rơ le – đèn 12 V',d:'Tín hiệu nhỏ điều khiển tải lớn qua rơ le',v:12,steps:[
+  [{t:'RLY',h:['c14','c15','c16','c17','c18'],rv:12},'Cắm <b>rơ le 12 V</b>: cuộn dây C1 – C2 ở c14, c15; tiếp điểm COM c16, NO (thường hở) c17, NC (thường đóng) c18.'],
+  [Wr('a14','tp14',0),'Chân cuộn dây C1 nối (+) 12 V.'],
+  [{t:'NPN',h:['c9','c10','c11']},'Transistor C1815 điều khiển: E → c9, C → c10, B → c11.'],
+  [Wr('a9','tn9',1),'Cực E về (−).'],
+  [Wr('d10','d15',3),'Cực C (d10) nối chân cuộn dây C2 (d15).'],
+  [{t:'D',h:['e15','e14']},'<b>Diode dập 1N4007</b> song song cuộn dây: Anốt e15 (phía transistor), Katốt (vạch) e14 (phía +) – chống điện áp cảm ứng khi transistor ngắt.'],
+  [R_('b11','b6',1000),'Điện trở bazơ <b>1 kΩ</b> từ b11 sang b6.'],
+  [{t:'SW',h:['tp6','a6'],lb:'Điều khiển'},'Công tắc gạt (tín hiệu điều khiển) từ (+) xuống a6.'],
+  [Wr('a16','tp16',0),'Tiếp điểm COM nối (+) 12 V.'],
+  [{t:'LAMP',h:['d17','d21']},'Bóng đèn 12 V: một đầu vào NO (d17), đầu kia d21.'],
+  [Wr('a21','tn21',1),'Đầu kia bóng đèn về (−).'],
+  [{t:'LED',h:['e18','e24'],col:'yellow'},'LED vàng báo trạng thái NC: Anốt e18 (NC), Katốt e24.'],
+  [R_('a24','tn24',1000),'Điện trở <b>1 kΩ</b> từ a24 về (−).'],
+  [null,'Bật nguồn 12 V. <b>Gạt công tắc</b>: I<sub>B</sub> ≈ 11 mA → transistor bão hòa → cuộn dây có điện (≈ 30 mA) → rơ le <b>“tách”</b>: COM chuyển từ NC sang NO → đèn 12 V sáng, LED vàng tắt. Thử xóa diode dập rồi đóng/ngắt vài lần để thấy tác hại của điện áp cảm ứng.']]},
+{k:'latch',g:'rly',n:'Mạch tự giữ rơ le – nút START/STOP',d:'Nguyên lý duy trì như khởi động từ (contactor)',v:12,steps:[
+  [{t:'RLY',h:['c14','c15','c16','c17','c18'],rv:12},'Cắm rơ le 12 V: C1 c14, C2 c15, COM c16, NO c17, NC c18.'],
+  [Wr('a15','tn15',1),'Chân cuộn dây C2 nối (−).'],
+  [{t:'D',h:['e15','e14']},'Diode dập song song cuộn dây (Katốt về phía C1).'],
+  [Wr('a4','tp4',0),'Dây đỏ từ (+) xuống a4.'],
+  [{t:'BNC',h:['c4','c7'],lb:'STOP'},'Nút <b>STOP</b> (thường đóng – NC) từ c4 sang c7.'],
+  [{t:'BTN',h:['e7','e11'],lb:'START'},'Nút <b>START</b> (thường hở) từ e7 sang e11.'],
+  [Wr('b11','b14',3),'Cột 11 nối chân cuộn dây C1 (b14).'],
+  [Wr('a7','a16',0),'Cột 7 (sau nút STOP) nối tiếp điểm COM (a16).'],
+  [Wr('d17','d11',4),'<b>Tiếp điểm tự giữ</b>: NO (d17) nối song song nút START về cột 11.'],
+  [Wr('c11','g11',3),'Đưa cột 11 xuống hàng dưới để cấp điện cho tải.'],
+  [{t:'MOT',h:['i11','bn11']},'Quạt DC (tải): (+) i11, (−) thanh (−).'],
+  [null,'Bật nguồn 12 V. Nhấn <b>START</b> rồi thả: rơ le hút, tiếp điểm NO đóng song song nút START nên rơ le <b>tự giữ</b> – quạt chạy liên tục. Nhấn <b>STOP</b>: ngắt điện cuộn dây → rơ le nhả, quạt dừng. Đây là nguyên lý mạch tự duy trì của khởi động từ trong tủ điện điều hòa.']]},
+{k:'fan',g:'rly',n:'Cảm biến nhiệt bật quạt (NTC)',d:'Nóng thì quạt chạy, chỉnh ngưỡng bằng biến trở',v:12,steps:[
   [{t:'NTC',h:['tp26','a26']},'Cảm biến <b>NTC 10 kΩ</b> từ thanh (+) xuống a26.'],
   [{t:'POT',h:['c26','c27','c28'],p:.05},'Biến trở 10 kΩ: chân 1 → c26, con chạy → c27, chân 3 → c28. Dùng để <b>đặt ngưỡng nhiệt độ</b>.'],
-  [{t:'wire',h:['a27','tn27'],col:1},'Dây đen nối con chạy (a27) về (−): NTC và biến trở tạo cầu phân áp.'],
+  [Wr('a27','tn27',1),'Dây đen nối con chạy (a27) về (−): NTC và biến trở tạo cầu phân áp.'],
   [{t:'NPN',h:['h24','h25','h26']},'Transistor C1815 ở hàng dưới: E → h24, C → h25, B → h26.'],
-  [{t:'R',h:['e26','f26'],v:1000},'Điện trở 1 kΩ nối điểm phân áp (e26) xuống cực B (f26).'],
-  [{t:'wire',h:['j24','bn24'],col:1},'Cực E (j24) nối thanh (−) phía dưới.'],
+  [R_('e26','f26',1000),'Điện trở 1 kΩ nối điểm phân áp (e26) xuống cực B (f26).'],
+  [Wr('j24','bn24',1),'Cực E (j24) nối thanh (−) phía dưới.'],
   [{t:'MOT',h:['bp25','j25']},'Quạt DC: cực (+) vào thanh (+) dưới, cực (−) vào j25 (cực C).'],
   [{t:'D',h:['i25','bp27']},'Diode dập ngược song song quạt: Anốt i25, Katốt lên thanh (+).'],
-  [null,'Bật nguồn 12 V, kéo thanh <b>nhiệt độ NTC</b> lên > 30 °C → quạt quay nhanh dần. Chỉnh biến trở để thay đổi ngưỡng.']]},
- zen:{n:'⑤ Ổn áp Zener 5,1 V',v:12,steps:[
-  [{t:'R',h:['tp6','a6'],v:330},'Điện trở hạn dòng <b>330 Ω</b> từ (+) xuống a6.'],
-  [{t:'Z',h:['c4','c6']},'Zener 5,1 V phân cực <b>ngược</b>: Katốt (vạch) vào c6, Anốt vào c4.'],
-  [{t:'wire',h:['a4','tn4'],col:1},'Dây đen từ a4 về (−).'],
-  [{t:'R',h:['d6','d9'],v:1000},'Tải 1 kΩ từ d6 sang d9.'],
-  [{t:'LED',h:['c9','c11'],col:'yellow'},'LED vàng báo nguồn: Anốt c9, Katốt c11.'],
-  [{t:'wire',h:['a11','tn11'],col:1},'Dây đen từ a11 về (−).'],
-  [null,'Bật nguồn 12 V: đo U tại b6 so với (−) ≈ 5,1 V. Đổi nguồn 9 V / 12 V – điện áp ra gần như không đổi.']]},
- and:{n:'⑥ Cổng AND – IC 7408',v:5,steps:[
+  [null,'Bật nguồn 12 V, kéo thanh <b>nhiệt độ NTC</b> lên &gt; 30 °C → quạt quay nhanh dần. Chỉnh biến trở để thay đổi ngưỡng.']]},
+{k:'half',g:'pwr',n:'Chỉnh lưu nửa chu kỳ (1 diode)',d:'Biến áp 12 V~ + 1 diode: dòng điện 1 chiều dạng xung',v:0,meas:{red:'e9',black:'tn20'},steps:[
+  [{t:'TF',h:['c2','c5']},'Cắm <b>biến áp 220 V → 12 V~</b>: 2 đầu cuộn thứ cấp vào c2 và c5.'],
+  [Wr('a2','tn2',1),'Một đầu cuộn thứ cấp nối (−) làm mốc 0 V.'],
+  [{t:'D',h:['b5','b9']},'Diode <b>1N4007</b>: Anốt b5, Katốt (vạch) b9.'],
+  [R_('c9','c13',1000),'Điện trở tải <b>1 kΩ</b> từ c9 sang c13.'],
+  [{t:'LED',h:['d13','d15'],col:'red'},'LED đỏ: Anốt d13, Katốt d15.'],
+  [Wr('a15','tn15',1),'Katốt LED về (−).'],
+  [null,'Nguồn DC đang <b>tắt</b>, chỉ cấp điện cho biến áp. Bật nguồn: diode chỉ cho bán kỳ dương đi qua → điện áp ra là các <b>“bướu” nửa hình sin</b> (xem dao động ký). V⎓ tại katốt ≈ U<sub>m</sub>/π ≈ 5 V. Chuyển đồng hồ sang <b>V~</b> và đo 2 đầu biến áp (c2, c5) ≈ 12 V.']]},
+{k:'bridge',g:'pwr',n:'Chỉnh lưu cầu + tụ lọc',d:'Toàn kỳ, lọc phẳng ≈ 15,5 V; xem độ gợn sóng',v:0,meas:{red:'tp24',black:'tn24'},steps:[
+  [{t:'TF',h:['c2','c5']},'Biến áp 220 V → 12 V~: 2 đầu thứ cấp ở c2 và c5.'],
+  [{t:'BR',h:['c8','c9','c10','c11']},'Cắm <b>cầu diode</b> 4 chân: (+) c8, (~) c9, (~) c10, (−) c11.'],
+  [Wr('a2','a9',3),'Đầu thứ cấp 1 (a2) nối chân ~ (a9).'],
+  [Wr('b5','b10',4),'Đầu thứ cấp 2 (b5) nối chân ~ còn lại (b10).'],
+  [Wr('a11','tn11',1),'Chân (−) của cầu nối thanh (−).'],
+  [Wr('a8','tp8',0),'Chân (+) của cầu nối thanh (+).'],
+  [{t:'CAP',h:['tp16','tn16'],c:1000},'Tụ lọc <b>1000 µF</b>: (+) vào thanh (+), (−) vào thanh (−).'],
+  [R_('tp20','a20',1000),'Tải: điện trở <b>1 kΩ</b> từ (+) xuống a20.'],
+  [{t:'LED',h:['c20','c22'],col:'blue'},'LED xanh dương: Anốt c20, Katốt c22.'],
+  [Wr('b22','tn22',1),'Katốt LED về (−).'],
+  [null,'Bật nguồn: cầu diode cho cả 2 bán kỳ qua (mỗi lúc 2 diode dẫn), tụ lọc nạp tới đỉnh: U<sub>DC</sub> ≈ 12·√2 − 2·0,7 ≈ <b>15,5 V</b>. Bấm <b>AC</b> trên dao động ký để thấy độ gợn sóng 100 Hz. Thử xóa tụ lọc để thấy dạng sóng chỉnh lưu toàn kỳ.']]},
+{k:'lm317',g:'pwr',n:'Ổn áp điều chỉnh được LM317',d:'Chỉnh điện áp ra 1,25 – 10 V bằng biến trở',v:12,meas:{red:'e15',black:'tn18'},steps:[
+  [{t:'REG',h:['d14','d15','d16'],reg:'LM317'},'Cắm IC ổn áp <b>LM317</b> (vỏ TO-220, mặt chữ hướng về em): ADJ → d14, OUT → d15, IN → d16.'],
+  [Wr('a16','tp16',0),'Chân IN nối (+) 12 V.'],
+  [R_('b15','b14',1000),'R1 = <b>1 kΩ</b> (cắm đứng) giữa OUT (b15) và ADJ (b14).'],
+  [Wr('e14','f14',3),'Dây nối chân ADJ (e14) sang hàng dưới (f14).'],
+  [{t:'POT',h:['h14','h15','h16'],p:.3},'Biến trở <b>R2 = 10 kΩ</b>: chân 1 → h14, con chạy → h15, chân 3 → h16.'],
+  [Wr('j15','bn15',1),'Con chạy biến trở về (−).'],
+  [R_('a15','a20',470),'Tải: điện trở <b>470 Ω</b> từ OUT (a15) sang a20.'],
+  [{t:'LED',h:['b20','b22'],col:'green'},'LED xanh lá: Anốt b20, Katốt b22.'],
+  [Wr('a22','tn22',1),'Katốt LED về (−).'],
+  [null,'Bật nguồn 12 V. U<sub>ra</sub> = 1,25·(1 + R2/R1). Kéo thanh <b>biến trở</b> bên phải: điện áp ra thay đổi từ 1,25 V đến ≈ 10 V, LED sáng mạnh – yếu theo. Que đo đã gắn ở chân OUT.']]},
+{k:'buck',g:'pwr',n:'Module giảm áp LM2596 (12 V → 5 V)',d:'Nguồn xung hạ áp hiệu suất cao, chỉnh U ra',v:12,meas:{red:'g11',black:'bn13'},steps:[
+  [{t:'BUCK',h:['d8','d9','d10','d11'],set:5},'Cắm <b>module giảm áp LM2596</b>: IN+ → d8, IN− → d9, OUT− → d10, OUT+ → d11.'],
+  [Wr('a8','tp8',0),'IN+ nối (+) 12 V.'],
+  [Wr('a9','tn9',1),'IN− nối (−) (OUT− nối chung mass bên trong module).'],
+  [R_('a11','a16',220),'Từ OUT+ (a11) qua điện trở <b>220 Ω</b> sang a16.'],
+  [{t:'LED',h:['b16','b18'],col:'green'},'LED báo nguồn ra: Anốt b16, Katốt b18.'],
+  [Wr('a18','tn18',1),'Katốt LED về (−).'],
+  [Wr('e11','f11',0),'Đưa OUT+ xuống hàng dưới.'],
+  [{t:'MOT',h:['h11','bn11']},'Quạt DC 5 V: (+) h11, (−) thanh (−).'],
+  [null,'Bật nguồn 12 V: module băm xung rồi lọc LC → U<sub>ra</sub> ≈ <b>5 V</b>. Kéo thanh <b>đặt áp</b> (biến trở trên module) để đổi U<sub>ra</sub>. Dòng lấy từ nguồn 12 V <b>nhỏ hơn</b> dòng ra (P<sub>vào</sub> ≈ P<sub>ra</sub>/η, η ≈ 90 %) – ưu điểm của nguồn xung so với ổn áp tuyến tính.']]},
+{k:'boost',g:'pwr',n:'Module tăng áp MT3608 (5 V → 12 V)',d:'Nâng điện áp 5 V lên 12 V cho tải',v:5,meas:{red:'i11',black:'bn13'},steps:[
+  [{t:'BOOST',h:['d8','d9','d10','d11'],set:12},'Cắm <b>module tăng áp MT3608</b>: IN+ → d8, IN− → d9, OUT− → d10, OUT+ → d11.'],
+  [Wr('a8','tp8',0),'IN+ nối (+) 5 V.'],
+  [Wr('a9','tn9',1),'IN− nối (−).'],
+  [Wr('e11','f11',0),'Đưa OUT+ xuống hàng dưới.'],
+  [{t:'LAMP',h:['g11','g16']},'Bóng đèn 12 V từ g11 sang g16.'],
+  [Wr('j16','bn16',1),'Đầu kia bóng đèn về (−).'],
+  [R_('a11','a20',1000),'Điện trở <b>1 kΩ</b> từ OUT+ (a11) sang a20.'],
+  [{t:'LED',h:['b20','b22'],col:'red'},'LED đỏ: Anốt b20, Katốt b22.'],
+  [Wr('a22','tn22',1),'Katốt LED về (−).'],
+  [null,'Bật nguồn 5 V: module tích năng lượng vào cuộn cảm rồi xả qua diode ra tải → U<sub>ra</sub> ≈ <b>12 V</b> &gt; U<sub>vào</sub>, đèn 12 V sáng. Dòng lấy từ nguồn 5 V lớn hơn nhiều dòng ra. Đặt U<sub>ra</sub> quá cao → đèn quá áp bị đứt, nguồn quá tải.']]},
+{k:'psu5',g:'ac',n:'Nguồn 5 V trên bo máy lạnh (biến áp – cầu – 7805)',d:'12 V nuôi rơ le, 5 V nuôi vi xử lý',v:0,meas:{red:'i20',black:'bn22'},steps:[
+  [{t:'TF',h:['c2','c5']},'Biến áp nguồn 220 V → 12 V~ (bo dàn lạnh dùng biến áp nhỏ hoặc nguồn xung): thứ cấp c2, c5.'],
+  [{t:'BR',h:['c8','c9','c10','c11']},'Cầu diode: (+) c8, (~) c9, (~) c10, (−) c11.'],
+  [Wr('a2','a9',3),'Thứ cấp 1 → chân ~.'],
+  [Wr('b5','b10',4),'Thứ cấp 2 → chân ~ còn lại.'],
+  [Wr('a11','tn11',1),'Chân (−) → thanh (−) (mass).'],
+  [Wr('a8','tp8',0),'Chân (+) → thanh (+): đường 12–15 V cấp cho rơ le, ULN2003.'],
+  [{t:'CAP',h:['tp14','tn14'],c:1000},'Tụ lọc nguồn <b>1000 µF</b> giữa 2 thanh nguồn.'],
+  [{t:'REG',h:['d18','d19','d20'],reg:'7805'},'IC ổn áp <b>7805</b>: IN → d18, GND → d19, OUT → d20.'],
+  [Wr('a18','tp18',0),'Chân IN nối thanh (+) (≈ 15 V).'],
+  [Wr('a19','tn19',1),'Chân GND nối mass.'],
+  [{t:'CAP',h:['b20','b23'],c:100},'Tụ lọc ngõ ra <b>100 µF</b>: (+) b20 (OUT), (−) b23.'],
+  [Wr('a23','tn23',1),'Cực (−) tụ về mass.'],
+  [Wr('e20','f20',3),'Đưa +5 V xuống hàng dưới (cấp cho vi xử lý, cảm biến…).'],
+  [R_('g20','g25',220),'Điện trở <b>220 Ω</b> từ g20 sang g25.'],
+  [{t:'LED',h:['h25','h27'],col:'green'},'LED báo nguồn 5 V: Anốt h25, Katốt h27.'],
+  [Wr('j27','bn27',1),'Katốt LED về mass.'],
+  [null,'Khối nguồn điển hình trên bo dàn lạnh: <b>12–15 V</b> (sau cầu + tụ) nuôi rơ le, ULN2003; <b>5 V</b> (sau 7805) nuôi vi xử lý, cảm biến. Bật nguồn: thanh (+) ≈ 15,5 V, ngõ ra 7805 = <b>5,0 V</b>. Bệnh hay gặp: tụ lọc khô → gợn sóng lớn, vi xử lý reset; 7805 hỏng → mất 5 V, máy “chết”.']]},
+{k:'ntc5',g:'ac',n:'Cảm biến nhiệt độ NTC báo về vi xử lý',d:'Phân áp NTC – 10 kΩ đưa vào chân ADC',v:5,init:{T:25},meas:{red:'e10',black:'tn18'},steps:[
+  [{t:'NTC',h:['tp10','a10']},'Cảm biến <b>NTC 10 kΩ</b> (đầu dò nhiệt phòng / ống đồng) từ (+) 5 V xuống a10.'],
+  [R_('c10','c14',10000),'Điện trở <b>10 kΩ</b> từ c10 sang c14.'],
+  [Wr('a14','tn14',1),'Đầu kia điện trở về (−).'],
+  [{t:'CAP',h:['d10','d12'],c:10},'Tụ lọc nhiễu <b>10 µF</b> tại chân ADC: (+) d10, (−) d12.'],
+  [Wr('a12','tn12',1),'Cực (−) tụ về (−).'],
+  [null,'Bật nguồn 5 V. Điện áp điểm giữa U = 5·10k/(R<sub>NTC</sub> + 10k) đưa vào chân ADC của vi xử lý. Ở 25 °C: R<sub>NTC</sub> = 10 kΩ → U = <b>2,5 V</b>. Kéo nhiệt độ: nóng → R<sub>NTC</sub> giảm → U tăng. Cảm biến <b>đứt</b> → U = 0 V; <b>chập</b> → U = 5 V → máy báo lỗi cảm biến.']]},
+{k:'comp',g:'ac',n:'So sánh nhiệt độ (LM358) đóng rơ le máy nén',d:'Op-amp so sánh NTC với điện áp đặt → rơ le',v:12,init:{T:28},steps:[
+  [{t:'IC',h:['e14'],ic:'LM358'},'Cắm IC <b>LM358</b> (2 op-amp) bắc qua rãnh giữa, khấc bên trái: chân 1–4 ở hàng f (cột 14–17), chân 8–5 ở hàng e.'],
+  [Wr('a14','tp14',0),'Chân 8 (V<sub>CC</sub>) nối (+) 12 V.'],
+  [Wr('j17','bn17',1),'Chân 4 (GND) nối (−).'],
+  [{t:'NTC',h:['bp20','j20']},'<b>Cảm biến nhiệt NTC 10 kΩ</b> (đầu dò nhiệt độ phòng) từ (+) xuống j20.'],
+  [R_('g20','g23',10000),'Điện trở <b>10 kΩ</b> từ g20 sang g23 – cùng NTC tạo cầu phân áp.'],
+  [Wr('j23','bn23',1),'Đầu kia điện trở về (−).'],
+  [Wr('h20','h16',3),'Điện áp cảm biến đưa vào chân 3 (IN+).'],
+  [{t:'POT',h:['c4','c5','c6'],p:.51},'Biến trở <b>đặt nhiệt độ</b> (như nút chỉnh trên remote): chân 1 → c4, con chạy → c5, chân 3 → c6.'],
+  [Wr('a4','tp4',0),'Chân 1 biến trở nối (+).'],
+  [Wr('a6','tn6',1),'Chân 3 biến trở nối (−).'],
+  [Wr('e5','g15',4),'Con chạy (điện áp đặt) đưa vào chân 2 (IN−).'],
+  [{t:'NPN',h:['h9','h10','h11']},'Transistor C1815: E → h9, C → h10, B → h11.'],
+  [R_('i14','i11',4700),'Chân 1 (OUT) qua <b>4,7 kΩ</b> vào cực B.'],
+  [Wr('j9','bn9',1),'Cực E về (−).'],
+  [{t:'RLY',h:['c20','c21','c22','c23','c24'],rv:12},'<b>Rơ le máy nén</b> 12 V: C1 c20, C2 c21, COM c22, NO c23, NC c24.'],
+  [Wr('a20','tp20',0),'Cuộn dây C1 nối (+).'],
+  [Wr('e21','f10',3),'Cuộn dây C2 nối cực C của transistor (f10).'],
+  [{t:'D',h:['d21','d20']},'Diode dập song song cuộn dây.'],
+  [Wr('a22','tp22',0),'COM nối (+) (thực tế là dây pha 220 V cấp cho máy nén).'],
+  [Wr('d23','d27',4),'Tiếp điểm NO đưa ra cột 27.'],
+  [{t:'MOT',h:['c27','tn27'],lb:'Máy nén'},'Tải “máy nén” (mô phỏng bằng quạt DC).'],
+  [null,'Bật nguồn 12 V. Op-amp làm <b>mạch so sánh</b>: U<sub>+</sub> (cảm biến) &gt; U<sub>−</sub> (điện áp đặt) → ngõ ra mức cao → transistor dẫn → rơ le đóng → <b>máy nén chạy</b>. Kéo nhiệt độ phòng xuống dưới ≈ 24 °C → máy nén dừng. Kéo biến trở để đổi nhiệt độ cài đặt. Trên bo máy lạnh thật, việc so sánh này do <b>vi xử lý</b> thực hiện.']]},
+{k:'uln',g:'ac',n:'ULN2003 điều khiển rơ le – còi – LED',d:'Tầng đệm công suất giữa vi xử lý và tải',v:12,steps:[
+  [{t:'IC',h:['e8'],ic:'ULN2003'},'Cắm IC <b>ULN2003</b> (16 chân) bắc qua rãnh giữa, khấc bên trái: IN1–IN7 và GND ở hàng f (cột 8–15), COM và OUT7…OUT1 ở hàng e (cột 15 → 8).'],
+  [Wr('j15','bn15',1),'Chân 8 (GND) nối (−).'],
+  [Wr('a15','tp15',0),'Chân 9 (COM – chung các diode dập bên trong) nối (+) 12 V.'],
+  [R_('h8','h2',10000),'IN1 (chân 1) qua <b>10 kΩ</b> sang cột 2 – mô phỏng chân vi xử lý.'],
+  [{t:'SW',h:['j2','bp2'],lb:'Máy nén'},'Công tắc 1 (lệnh “bật máy nén”) từ j2 lên (+).'],
+  [{t:'RLY',h:['c19','c20','c21','c22','c23'],rv:12},'Rơ le 12 V: C1 c19, C2 c20, COM c21, NO c22, NC c23.'],
+  [Wr('a19','tp19',0),'Cuộn dây C1 nối (+) 12 V.'],
+  [Wr('d8','d20',3),'OUT1 (chân 16, cột 8) nối cuộn dây C2. ULN2003 có sẵn diode dập nối về COM.'],
+  [Wr('a21','tp21',0),'Tiếp điểm COM nối (+).'],
+  [Wr('d22','d26',4),'Tiếp điểm NO đưa ra cột 26.'],
+  [{t:'MOT',h:['c26','tn26'],lb:'Máy nén'},'Tải “máy nén” (quạt DC).'],
+  [R_('i9','i4',10000),'IN2 (chân 2) qua 10 kΩ sang cột 4.'],
+  [{t:'SW',h:['j4','bp4'],lb:'Còi'},'Công tắc 2 (lệnh “còi báo”).'],
+  [{t:'BUZ',h:['tp9','b9']},'Còi chip: (+) vào thanh (+), (−) vào OUT2 (b9).'],
+  [R_('g10','g6',10000),'IN3 (chân 3) qua 10 kΩ sang cột 6.'],
+  [{t:'SW',h:['j6','bp6'],lb:'Đèn'},'Công tắc 3 (lệnh “đèn báo”).'],
+  [R_('tp17','a17',1000),'Điện trở <b>1 kΩ</b> từ (+) xuống a17.'],
+  [{t:'LED',h:['c17','c10'],col:'blue'},'LED báo: Anốt c17, Katốt c10 (OUT3).'],
+  [null,'Bật nguồn 12 V, gạt lần lượt 3 công tắc: mức 1 ở ngõ vào INx → cặp Darlington bên trong dẫn, kéo OUTx xuống ≈ 0,8 V → tải nối giữa (+) và OUTx hoạt động. Trên bo dàn lạnh, vi xử lý điều khiển rơ le máy nén, quạt dàn nóng, van 4 ngả, còi… qua ULN2003 đúng như vậy.']]},
+{k:'beep',g:'ac',n:'Mạch còi báo “bíp” (vi xử lý → transistor → còi)',d:'Transistor khuếch đại dòng cho còi chip',v:5,steps:[
+  [{t:'NPN',h:['c10','c11','c12']},'Transistor C1815: E → c10, C → c11, B → c12.'],
+  [Wr('a10','tn10',1),'Cực E về (−).'],
+  [{t:'BUZ',h:['tp11','a11']},'Còi chip 5 V: (+) vào thanh (+), (−) vào cực C (a11).'],
+  [R_('b12','b16',1000),'Điện trở bazơ <b>1 kΩ</b> từ b12 sang b16.'],
+  [{t:'BTN',h:['c16','c19'],lb:'Tín hiệu'},'Nút nhấn – mô phỏng chân vi xử lý xuất mức 1 (5 V).'],
+  [Wr('a19','tp19',0),'Đầu kia nút nhấn nối (+) 5 V.'],
+  [null,'Bật nguồn 5 V và <b>nhấn nút</b> (như khi bấm remote): transistor dẫn → còi kêu “bíp”. Chân vi xử lý chỉ cấp được vài mA nên phải dùng transistor khuếch đại dòng cho còi (≈ 20 mA).']]},
+{k:'and',g:'dig',n:'Cổng AND – IC 7408',d:'Kiểm chứng bảng chân lý bằng 2 công tắc',v:5,steps:[
   [{t:'IC',h:['e10'],ic:'7408'},'Cắm IC <b>7408</b> bắc qua rãnh giữa, khấc quay sang trái: chân 1–7 ở hàng f (cột 10–16), chân 14–8 ở hàng e.'],
-  [{t:'wire',h:['a10','tp10'],col:0},'Chân 14 (V<sub>CC</sub>, cột 10 hàng trên) nối thanh (+) 5 V.'],
-  [{t:'wire',h:['j16','bn16'],col:1},'Chân 7 (GND, cột 16 hàng dưới) nối thanh (−).'],
-  [{t:'R',h:['j10','bn10'],v:10000},'Điện trở kéo xuống 10 kΩ cho đầu vào A (chân 1).'],
-  [{t:'BTN',h:['h10','h7']},'Nút nhấn A nối chân 1 với cột 7.'],[{t:'wire',h:['j7','bp7'],col:0},'Cột 7 nối thanh (+).'],
-  [{t:'wire',h:['i11','i19'],col:3},'Đưa đầu vào B (chân 2, cột 11) ra cột 19.'],[{t:'R',h:['j19','bn19'],v:10000},'Điện trở kéo xuống 10 kΩ cho đầu vào B.'],
-  [{t:'BTN',h:['h19','h21']},'Nút nhấn B.'],[{t:'wire',h:['j21','bp21'],col:0},'Cột 21 nối thanh (+).'],
-  [{t:'wire',h:['g12','g24'],col:4},'Đưa đầu ra Y (chân 3, cột 12) sang cột 24.'],[{t:'R',h:['h24','h26'],v:330},'Điện trở 330 Ω.'],[{t:'LED',h:['i26','i28'],col:'red'},'LED đỏ báo đầu ra.'],[{t:'wire',h:['j28','bn28'],col:1},'Katốt LED về (−).'],
-  [null,'Bật nguồn 5 V. Bấm lần lượt A, B: LED chỉ sáng khi <b>cả A và B = 1</b> (bảng chân lý cổng AND).']]}
-};
+  [Wr('a10','tp10',0),'Chân 14 (V<sub>CC</sub>, cột 10 hàng trên) nối thanh (+) 5 V.'],
+  [Wr('j16','bn16',1),'Chân 7 (GND, cột 16 hàng dưới) nối thanh (−).'],
+  [R_('j10','bn10',10000),'Điện trở kéo xuống 10 kΩ cho đầu vào A (chân 1).'],
+  [{t:'SW',h:['h10','h7'],lb:'A'},'Công tắc A nối chân 1 với cột 7.'],[Wr('j7','bp7',0),'Cột 7 nối thanh (+).'],
+  [Wr('i11','i19',3),'Đưa đầu vào B (chân 2, cột 11) ra cột 19.'],[R_('j19','bn19',10000),'Điện trở kéo xuống 10 kΩ cho đầu vào B.'],
+  [{t:'SW',h:['h19','h21'],lb:'B'},'Công tắc B.'],[Wr('j21','bp21',0),'Cột 21 nối thanh (+).'],
+  [Wr('g12','g24',4),'Đưa đầu ra Y (chân 3, cột 12) sang cột 24.'],[R_('h24','h26',330),'Điện trở 330 Ω.'],[{t:'LED',h:['i26','i28'],col:'red'},'LED đỏ báo đầu ra.'],[Wr('j28','bn28',1),'Katốt LED về (−).'],
+  [null,'Bật nguồn 5 V. Gạt lần lượt A, B: LED chỉ sáng khi <b>cả A và B = 1</b> (bảng chân lý cổng AND). Đổi IC sang 7432 (OR), 7400 (NAND)… để so sánh.']]},
+{k:'not',g:'dig',n:'Cổng NOT – IC 7404',d:'Mạch đảo: vào 1 thì ra 0',v:5,steps:[
+  [{t:'IC',h:['e10'],ic:'7404'},'Cắm IC <b>7404</b> (6 cổng đảo) bắc qua rãnh giữa, khấc bên trái.'],
+  [Wr('a10','tp10',0),'Chân 14 (V<sub>CC</sub>) nối (+) 5 V.'],
+  [Wr('j16','bn16',1),'Chân 7 (GND) nối (−).'],
+  [R_('j10','bn10',10000),'Điện trở kéo xuống 10 kΩ cho đầu vào 1A (chân 1).'],
+  [{t:'SW',h:['h10','h6'],lb:'A'},'Công tắc A nối chân 1 với cột 6.'],
+  [Wr('j6','bp6',0),'Cột 6 nối thanh (+).'],
+  [R_('g11','g19',330),'Đầu ra 1Y (chân 2, cột 11) qua điện trở 330 Ω sang cột 19.'],
+  [{t:'LED',h:['h19','h21'],col:'green'},'LED xanh lá: Anốt h19, Katốt h21.'],
+  [Wr('j21','bn21',1),'Katốt LED về (−).'],
+  [null,'Bật nguồn 5 V: A = 0 → LED <b>sáng</b> (Y = 1); gạt A = 1 → LED <b>tắt</b> (Y = 0). Đo điện áp chân 1 và chân 2 để thấy mức logic.']]}
+];
+const NUMS='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚';
+const DM={};{let i=0;GROUPS.forEach(([g])=>DL.filter(d=>d.g===g).forEach(d=>{d.num=NUMS[i++];DM[d.k]=d;}));}
+const dName=d=>d.num+' '+d.n;
+function ldrR(L){const lux=Math.pow(10,-1+L/100*5);return clamp(2e4*Math.pow(lux/10,-.7),80,2e6);}
+const isDynP=p=>p.t==='CAP'||p.t==='RLY'||p.t==='TF'||p.t==='BUCK'||p.t==='BOOST'||(p.t==='IC'&&p.ic==='NE555');
+
+/* ================= WIDGET ================= */
 W.bboard=function(el){
-  let probeH={red:null,black:null},parts=[],tool='sel',pend=[],vSel=1000,colSel='red',icSel='7408',power=false,vs=9,T=25,L=50,sel=null,demo=null,stepI=0,probe='red',pr=null,meter,amWire=null,sol=null,dirty=true,wc=0,hover=null;
-  el.innerHTML=`<div class="col h100" style="gap:8px"><div class="tb1" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"></div>
-   <div class="row" style="flex:1;min-height:0;gap:12px"><div class="f1 col" style="min-width:0;gap:6px"><div class="bbw" style="flex:1;min-height:0;position:relative"><svg viewBox="0 0 940 520" class="svgw bbs" style="touch-action:none"></svg></div>
-     <div class="card" style="padding:8px 14px"><div class="row ac" style="gap:8px;flex-wrap:wrap"><b style="font-size:17px">Mạch mẫu:</b><select class="inp dm" style="font-family:var(--font);font-size:15px;width:auto;padding:5px">${Object.keys(DEMOS).map(k=>`<option value="${k}">${DEMOS[k].n}</option>`).join('')}</select><button class="btn sm sol dGo">▶ Lắp từng bước</button><button class="btn sm dNx">Bước tiếp ⏭</button><button class="btn sm gh dAll">⚡ Lắp nhanh</button><button class="btn sm gh dClr">🧹 Xóa bảng</button></div><div class="dTx sm" style="margin-top:6px;font-size:17px;min-height:48px"></div></div></div>
-    <div class="col" style="width:400px;gap:8px"><div class="card" style="padding:10px 14px"><div class="row ac" style="gap:8px;justify-content:space-between"><b>🔌 Nguồn DC</b><div class="seg vS">${[5,9,12].map(v=>`<button data-v="${v}">${v} V</button>`).join('')}</div><button class="btn sm pw">⏻ BẬT</button></div><div class="xs pI" style="margin-top:4px"></div><div class="ctlx"></div></div>
-     <div class="mh" style="flex:1;min-height:0"></div></div></div></div>`;
-  const svg=$('.bbs',el);
-  // thanh công cụ
-  function tb(){$('.tb1',el).innerHTML=TOOLS.map(([k,n])=>`<button class="btn sm ${tool===k?'on':'gh'}" data-t="${k}" style="font-size:14px;padding:5px 9px">${n}</button>`).join('')+
-    (tool==='R'?`<select class="inp tv" style="font-size:14px;width:auto;padding:4px">${RV.map(r=>`<option value="${r}" ${r==vSel?'selected':''}>${ohm(r)}</option>`).join('')}</select>`:'')+
-    (tool==='LED'?`<select class="inp tc" style="font-size:14px;width:auto;padding:4px;font-family:var(--font)">${Object.keys(LEDC).map(c=>`<option value="${c}" ${c==colSel?'selected':''}>${LEDC[c][0]}</option>`).join('')}</select>`:'')+
-    (tool==='IC'?`<select class="inp ti" style="font-size:14px;width:auto;padding:4px">${Object.keys(ICS).map(c=>`<option ${c==icSel?'selected':''}>${c}</option>`).join('')}</select>`:'')+
-    (tool==='probe'?`<button class="btn sm ${probe==='red'?'on':'gh'}" data-pb="red" style="--acc:#ef4444">● Đỏ</button><button class="btn sm ${probe==='black'?'on':'gh'}" data-pb="black" style="--acc:#94a3b8">● Đen</button>`:'');
-    const tv=$('.tv',el);if(tv)tv.onchange=()=>vSel=+tv.value;const tcc=$('.tc',el);if(tcc)tcc.onchange=()=>colSel=tcc.value;const ti=$('.ti',el);if(ti)ti.onchange=()=>icSel=ti.value;}
-  const hint={sel:'Bấm vào nút nhấn để nhấn/nhả; bấm linh kiện để chọn.',wire:'Bấm lỗ đầu, rồi lỗ cuối của dây.',R:'Bấm 2 lỗ cho 2 chân điện trở.',LED:'Bấm lỗ chân dài (Anốt) trước, rồi lỗ chân ngắn (Katốt).',D:'Bấm lỗ Anốt trước, rồi Katốt (vạch).',Z:'Bấm Anốt trước, Katốt (vạch) sau.',NPN:'Bấm lỗ chân E – tự cắm E, C, B vào 3 cột liền nhau.',PNP:'Bấm lỗ chân E – tự cắm E, C, B.',POT:'Bấm lỗ chân 1 – tự cắm 3 chân liền nhau.',NTC:'Bấm 2 lỗ.',LDR:'Bấm 2 lỗ.',BTN:'Bấm 2 lỗ cho 2 chân nút nhấn.',CAP:'Bấm lỗ cực (+) trước.',BUZ:'Bấm cực (+) trước.',MOT:'Bấm cực (+) trước.',IC:'Bấm một lỗ ở hàng e: IC bắc qua rãnh giữa.',probe:'Chọn que rồi bấm vào lỗ cần đo. Thang A: bấm vào một dây nối để mắc ampe kế nối tiếp.',del:'Bấm vào linh kiện / dây để xóa.'};
-  // vẽ bảng
-  function boardSVG(){let s=`<rect x="10" y="8" width="920" height="504" rx="16" fill="#f1ede4" stroke="#c9c2b3" stroke-width="2"/><rect x="20" y="258" width="900" height="16" fill="#ddd6c8"/>
+  let parts=[],uidN=1,tool='sel',cat=0,pend=[],flip=false,vSel=1000,cSel=100,colSel='red',icSel='7408',regSel='7805',rlySel=12,
+    power=false,vs=9,T=25,L=50,sel=null,demo=null,stepI=0,probe='red',probeH={red:null,black:null},amWire=null,wc=0,hover=null,pressed=null;
+  let S={},V0=null,tSim=0,lastR=null,lastN=null,supE=0,tfE=0,supA=0,tfA=0,supI=0,tfI=0,dirtyR=true,dirtyC=true,evq=new Map(),clickSnd=false,bzAcc=0,infoAcc=0,scAC=false;
+  const HN=6000,HT=new Float64Array(HN),HV=new Float32Array(HN),HI=new Float32Array(HN);let hp=0,hn=0;
+  const dmOpts=GROUPS.map(([g,gn])=>`<optgroup label="${gn}">${DL.filter(d=>d.g===g).map(d=>`<option value="${d.k}">${dName(d)}</option>`).join('')}</optgroup>`).join('');
+  el.innerHTML=`<div class="col h100 bbx" style="gap:6px">
+   <div class="row ac" style="gap:10px;flex-wrap:nowrap"><div class="seg bbC" style="flex:none"></div><div class="bbH f1"></div></div>
+   <div class="bbT row ac" style="gap:4px;flex-wrap:wrap;min-height:34px"></div>
+   <div class="row" style="flex:1;min-height:0;gap:12px">
+    <div class="f1 col" style="min-width:0;gap:6px">
+     <div class="bbw" style="flex:1;min-height:0;position:relative"><svg viewBox="0 0 940 520" class="svgw bbs" style="touch-action:none"><g class="L0"></g><g class="L1"></g><g class="L2"></g><g class="L3"></g></svg></div>
+     <div class="card" style="padding:8px 14px"><div class="row ac" style="gap:8px;flex-wrap:wrap"><b style="font-size:17px">Mạch mẫu:</b><select class="inp dm" style="max-width:330px">${dmOpts}</select><button class="btn sm sol dGo">▶ Lắp từng bước</button><button class="btn sm dNx">Bước tiếp ⏭</button><button class="btn sm gh dAll">⚡ Lắp nhanh</button><button class="btn sm gh dClr">🧹 Xóa bảng</button></div><div class="dTx sm"></div></div>
+    </div>
+    <div class="col" style="width:400px;gap:8px;min-height:0">
+     <div class="card" style="padding:8px 12px"><div class="row ac" style="gap:6px;justify-content:space-between"><b style="font-size:17px">🔌 Nguồn</b><div class="seg vS">${[5,9,12].map(v=>`<button data-v="${v}">${v} V</button>`).join('')}<button data-v="0" title="Tắt nguồn DC – chỉ dùng biến áp">Tắt DC</button></div><button class="btn sm pw">⏻ BẬT</button></div><div class="xs pI" style="margin-top:4px"></div><div class="ctlx"></div></div>
+     <div class="card" style="padding:6px 10px"><div class="row ac" style="gap:6px;justify-content:space-between"><b style="font-size:15px">📈 Dao động ký <span class="xs">(đỏ – đen)</span></b><div class="seg oM"><button data-o="dc" class="on">DC</button><button data-o="ac">AC</button></div></div><canvas class="osc" width="760" height="190"></canvas><div class="xs oT" style="font-size:13px;min-height:17px"></div></div>
+     <div class="mh" style="flex:1;min-height:0"></div>
+    </div></div></div>`;
+  const svg=$('.bbs',el),L0=$('.L0',svg),L1=$('.L1',svg),L2=$('.L2',svg),L3=$('.L3',svg),dTx=$('.dTx',el),ctlx=$('.ctlx',el),pI=$('.pI',el),osc=$('.osc',el),oT=$('.oT',el),bbH=$('.bbH',el);
+  const toast=m=>U.toast(m,4200);
+  function ev(k,m){if(!evq.has(k))evq.set(k,m);}
+  /* ---------- bảng cắm ---------- */
+  (function(){let s=`<rect x="10" y="8" width="920" height="504" rx="16" fill="#f1ede4" stroke="#c9c2b3" stroke-width="2"/><rect x="20" y="258" width="900" height="16" fill="#ddd6c8"/>
     <line x1="40" y1="${RY.tp-14}" x2="900" y2="${RY.tp-14}" stroke="#ef4444" stroke-width="3"/><line x1="40" y1="${RY.tn+14}" x2="900" y2="${RY.tn+14}" stroke="#3b82f6" stroke-width="3"/>
     <line x1="40" y1="${RY.bn-14}" x2="900" y2="${RY.bn-14}" stroke="#3b82f6" stroke-width="3"/><line x1="40" y1="${RY.bp+14}" x2="900" y2="${RY.bp+14}" stroke="#ef4444" stroke-width="3"/>
     <text x="28" y="${RY.tp+5}" fill="#ef4444" font-size="18" font-weight="900">+</text><text x="28" y="${RY.tn+6}" fill="#3b82f6" font-size="20" font-weight="900">−</text><text x="28" y="${RY.bn+6}" fill="#3b82f6" font-size="20" font-weight="900">−</text><text x="28" y="${RY.bp+5}" fill="#ef4444" font-size="18" font-weight="900">+</text>`;
     ROWS.forEach(r=>{s+=`<text x="40" y="${RY[r]+5}" fill="#8a8170" font-size="14" font-weight="700" text-anchor="middle">${r}</text>`;});
-    for(let c=1;c<=COLS;c++){if(c%5===0||c===1)s+=`<text x="${xOf(c)}" y="${RY.a-16}" fill="#8a8170" font-size="12" text-anchor="middle">${c}</text>`;
-      ['tp','tn','bn','bp',...ROWS].forEach(r=>{s+=`<rect class="hl" data-h="${r}${c}" x="${xOf(c)-5}" y="${RY[r]-5}" width="10" height="10" rx="2" fill="#3b372f"/>`;});}
-    return s;}
-  const bg=boardSVG();
-  function holesOf(p){return p.h;}
-  function occupied(hid){return parts.some(p=>p.h.includes(hid));}
-  function pDraw(p,i){const a=posH(p.h[0]),b=p.h[1]?posH(p.h[1]):a,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,len=Math.hypot(b.x-a.x,b.y-a.y);
-    const leg=(q,r)=>`<line x1="${q.x}" y1="${q.y}" x2="${r.x}" y2="${r.y}" stroke="#9aa3ae" stroke-width="4" stroke-linecap="round"/>`;const sel2=sel===i?'filter:drop-shadow(0 0 6px #22d3ee)':'';const st=p._st||{};
-    let s=`<g class="pt" data-p="${i}" style="cursor:pointer;${sel2}">`;
-    const rot=(inner)=>`<g transform="translate(${mx},${my}) rotate(${ang})">${inner}</g>`;
+    for(let c=1;c<=COLS;c++){if(c%5===0||c===1)s+=`<text x="${xOf(c)}" y="${RY.a-16}" fill="#8a8170" font-size="12" text-anchor="middle">${c}</text><text x="${xOf(c)}" y="${RY.j+24}" fill="#8a8170" font-size="12" text-anchor="middle">${c}</text>`;
+      ALLR.forEach(r=>{s+=`<rect class="hl" data-h="${r}${c}" x="${xOf(c)-5}" y="${RY[r]-5}" width="10" height="10" rx="2" fill="#3b372f"/>`;});}
+    L0.innerHTML=s;})();
+  const holeEl=hid=>hid?L0.querySelector(`[data-h="${hid}"]`):null;
+  const occupied=hid=>parts.some(p=>p.h.includes(hid));
+  /* ---------- vẽ linh kiện ---------- */
+  function pDraw(p){
+    const H=p.h.map(posH),a=H[0],b=H[H.length-1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,len=Math.hypot(b.x-a.x,b.y-a.y),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    const xs=H.map(q=>q.x),x1=Math.min(...xs),x2=Math.max(...xs),y=a.y;
+    const leg=(q,r)=>`<line x1="${q.x}" y1="${q.y}" x2="${r.x}" y2="${r.y}" stroke="#9aa3ae" stroke-width="3.5" stroke-linecap="round"/>`;
+    const rot=inner=>`<g transform="translate(${mx},${my}) rotate(${ang})">${inner}</g>`;
+    const lbl=(x,yy,t,c,fs)=>`<text x="${x}" y="${yy}" font-size="${fs||8}" fill="${c||'#e5e7eb'}" text-anchor="middle" font-weight="800" pointer-events="none">${t}</text>`;
+    let s=`<g class="pt" data-p="${p.uid}" style="cursor:pointer${sel===p?';filter:drop-shadow(0 0 6px #22d3ee)':''}">`;
     switch(p.t){
-      case 'wire':{const c=WCOL[p.col%WCOL.length];const lift=Math.min(60,len*.35+12);s+=`<path d="M${a.x},${a.y} Q${mx},${my-lift} ${b.x},${b.y}" stroke="#000" stroke-opacity=".25" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${a.x},${a.y} Q${mx},${my-lift} ${b.x},${b.y}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/>${amWire===p?`<circle cx="${mx}" cy="${my-lift/2}" r="14" fill="#fbbf24"/><text x="${mx}" y="${my-lift/2+5}" font-size="14" text-anchor="middle" font-weight="900">A</text>`:''}`;break;}
-      case 'R':{const bd=window.bandsOf(p.v);const hot=st.P>0.25;s+=leg(a,b)+rot(`<rect x="-20" y="-7" width="40" height="14" rx="6" fill="${hot?'#f97316':'#dcc79f'}"/>${bd.map((c,k)=>`<rect x="${-14+k*7+(k===3?4:0)}" y="-7" width="4" height="14" fill="${RCOL[c][1]}"/>`).join('')}`);if(hot)s+=`<circle cx="${mx}" cy="${my}" r="18" fill="rgba(249,115,22,.35)" style="filter:blur(4px)" pointer-events="none"/>`;break;}
-      case 'LED':{const c=LEDC[p.col][1],I=st.I||0,br=clamp(Math.sqrt(Math.max(0,I)/0.015),0,1.2);s+=leg(a,b)+(br>.05?`<circle cx="${mx}" cy="${my-18}" r="${18+br*26}" fill="${c}" opacity="${.25+br*.35}" style="filter:blur(8px)" pointer-events="none"/>`:'')+`<circle cx="${mx}" cy="${my-16}" r="11" fill="${c}" opacity="${p.dead?.35:.55+Math.min(br,1)*.45}" stroke="${p.dead?'#111':'#fff8'}" stroke-width="2"/>${p.dead?`<text x="${mx}" y="${my-10}" font-size="14" text-anchor="middle">💨</text>`:''}<text x="${a.x}" y="${a.y-9}" font-size="10" fill="#b91c1c" text-anchor="middle" font-weight="800">+</text>`;break;}
-      case 'D':case 'Z':s+=leg(a,b)+rot(`<rect x="-14" y="-6" width="28" height="12" rx="4" fill="${p.t==='Z'?'#e58a1c':'#151515'}"/><rect x="8" y="-6" width="4" height="12" fill="${p.t==='Z'?'#111':'#d6dbe2'}"/>`);break;
-      case 'NPN':case 'PNP':{const c=posH(p.h[1]);s+=`<path d="M${a.x-6},${a.y-4} V${a.y-30} A20,20 0 0 1 ${posH(p.h[2]).x+6},${a.y-30} V${a.y-4} Z" fill="${p.dead?'#57534e':'#1f2937'}"/><text x="${c.x}" y="${a.y-22}" fill="#cbd5e1" font-size="9" text-anchor="middle" font-weight="800">${p.t==='NPN'?'C1815':'A1015'}</text><text x="${c.x}" y="${a.y-12}" fill="#9ca3af" font-size="8" text-anchor="middle">E C B</text>`;break;}
-      case 'POT':{const c=posH(p.h[1]);s+=`<rect x="${a.x-8}" y="${a.y-40}" width="${posH(p.h[2]).x-a.x+16}" height="34" rx="4" fill="#2563eb"/><circle cx="${c.x}" cy="${a.y-23}" r="12" fill="#e5e7eb"/><line x1="${c.x}" y1="${a.y-23}" x2="${c.x+10*Math.cos((-225+270*p.p)*Math.PI/180)}" y2="${a.y-23+10*Math.sin((-225+270*p.p)*Math.PI/180)}" stroke="#111" stroke-width="3"/>`;break;}
-      case 'NTC':s+=leg(a,b)+`<circle cx="${mx}" cy="${my}" r="10" fill="#111827" stroke="#64748b" stroke-width="2"/><text x="${mx}" y="${my-14}" font-size="10" text-anchor="middle" fill="#1f2937" font-weight="800">${T}°C</text>`;break;
+      case 'wire':{const c=WCOL[p.col%WCOL.length],lift=Math.min(60,len*.35+12),d=`M${a.x},${a.y} Q${mx},${my-lift} ${b.x},${b.y}`;
+        s+=`<path d="${d}" stroke="#000" stroke-opacity=".25" stroke-width="9" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="transparent" stroke-width="16" fill="none"/>`+
+          (amWire===p?`<circle cx="${mx}" cy="${my-lift/2}" r="14" fill="#fbbf24" stroke="#000"/><text x="${mx}" y="${my-lift/2+5}" font-size="14" text-anchor="middle" font-weight="900">A</text>`:'');break;}
+      case 'R':{const bd=window.bandsOf(p.v),body=p.dead?'#3f3f46':'#dcc79f';
+        if(len<46){const t={x:mx,y:my-6};s+=leg(a,t)+leg(b,t)+`<rect x="${mx-7}" y="${my-40}" width="14" height="32" rx="6" fill="${body}"/>`+(p.dead?'':bd.map((c,k)=>`<rect x="${mx-7}" y="${my-35+k*6+(k===3?3:0)}" width="14" height="3.5" fill="${RCOL[c][1]}"/>`).join(''))+`<circle data-r="rh" cx="${mx}" cy="${my-24}" r="18" fill="#f97316" opacity="0" style="filter:blur(4px)" pointer-events="none"/>`;}
+        else s+=leg(a,b)+rot(`<rect x="-20" y="-7" width="40" height="14" rx="6" fill="${body}"/>${p.dead?'':bd.map((c,k)=>`<rect x="${-14+k*7+(k===3?4:0)}" y="-7" width="4" height="14" fill="${RCOL[c][1]}"/>`).join('')}`)+`<circle data-r="rh" cx="${mx}" cy="${my}" r="18" fill="#f97316" opacity="0" style="filter:blur(4px)" pointer-events="none"/>`;
+        if(p.dead)s+=`<text x="${mx}" y="${my-14}" font-size="14" text-anchor="middle">💨</text>`;break;}
+      case 'POT':{const c=H[1];s+=`<rect x="${x1-8}" y="${y-40}" width="${x2-x1+16}" height="34" rx="4" fill="#2563eb"/><circle cx="${c.x}" cy="${y-23}" r="12" fill="#e5e7eb"/><g data-r="pk" transform="rotate(${-225+270*p.p} ${c.x} ${y-23})"><line x1="${c.x}" y1="${y-23}" x2="${c.x+10}" y2="${y-23}" stroke="#111" stroke-width="3"/></g>`+H.map((q,k)=>lbl(q.x,y-9,PL.POT[k],'#bfdbfe',7)).join('');break;}
+      case 'NTC':s+=leg(a,b)+`<circle cx="${mx}" cy="${my}" r="10" fill="#111827" stroke="#64748b" stroke-width="2"/><text data-r="nt" x="${mx+14}" y="${my-8}" font-size="10" fill="#1f2937" font-weight="800">${T}°C</text>`;break;
       case 'LDR':s+=leg(a,b)+`<circle cx="${mx}" cy="${my}" r="12" fill="#d97706"/><path d="M${mx-7},${my-4} h14 M${mx-7},${my} h14 M${mx-7},${my+4} h14" stroke="#7c2d12" stroke-width="2"/>`;break;
-      case 'BTN':s+=leg(a,b)+`<rect x="${mx-16}" y="${my-16}" width="32" height="32" rx="4" fill="#1f2937"/><circle cx="${mx}" cy="${my}" r="${p.on?8:11}" fill="${p.on?'#16a34a':'#ef4444'}" stroke="#000" stroke-width="2"/>`;break;
-      case 'CAP':s+=leg(a,b)+`<circle cx="${mx}" cy="${my-6}" r="15" fill="#1f3d8f"/><path d="M${mx+6},${my-20} A15,15 0 0 1 ${mx+6},${my+8}" stroke="#d7dde6" stroke-width="5" fill="none"/>`;break;
-      case 'BUZ':s+=leg(a,b)+`<circle cx="${mx}" cy="${my-4}" r="17" fill="#111"/><circle cx="${mx}" cy="${my-4}" r="4" fill="#444"/>${(st.I||0)>0.004?`<text x="${mx+20}" y="${my-18}" font-size="18">🔊</text>`:''}`;break;
-      case 'MOT':{const sp=p._ang||0;s+=leg(a,b)+`<circle cx="${mx}" cy="${my-6}" r="24" fill="#334155" stroke="#94a3b8" stroke-width="2"/><g class="fanR" data-c="${mx} ${my-6}" transform="rotate(${sp} ${mx} ${my-6})"><path d="M${mx},${my-6} l0,-20 a8,8 0 0 1 8,14z M${mx},${my-6} l17,10 a8,8 0 0 1 -15,2z M${mx},${my-6} l-17,10 a8,8 0 0 1 7,-15z" fill="#e2e8f0"/></g>`;break;}
-      case 'IC':{const x1=posH(p.h[0]).x,x2=posH(p.h[6]).x;s+=`<rect x="${x1-12}" y="${RY.e+6}" width="${x2-x1+24}" height="${RY.f-RY.e-12}" rx="4" fill="#111827"/><path d="M${x1-12},${(RY.e+RY.f)/2-8} a8,8 0 0 1 0,16" fill="#374151"/><text x="${(x1+x2)/2}" y="${(RY.e+RY.f)/2+6}" fill="#e5e7eb" font-size="15" font-weight="800" text-anchor="middle">${p.ic}</text>`;
-        for(let k=0;k<7;k++){const x=posH(p.h[k]).x;s+=`<rect x="${x-3}" y="${RY.f-8}" width="6" height="10" fill="#cbd5e1"/><rect x="${x-3}" y="${RY.e-2}" width="6" height="10" fill="#cbd5e1"/>`;}break;}
+      case 'CAP':{const r0={10:8,47:10,100:12,470:14,1000:16}[p.c]||12,cy=my-6;
+        s+=leg(a,b)+`<g transform="translate(${mx},${cy}) rotate(${ang})"><circle r="${r0}" fill="${p.dead?'#57534e':'#1e3a8a'}" stroke="#0b1736"/><path d="M${(r0*.45).toFixed(1)},${(-r0*.89).toFixed(1)} A${r0},${r0} 0 0 1 ${(r0*.45).toFixed(1)},${(r0*.89).toFixed(1)}" stroke="#cbd5e1" stroke-width="${(r0*.32).toFixed(1)}" fill="none"/></g>`+
+          `<text x="${mx}" y="${cy-r0-3}" font-size="9" text-anchor="middle" fill="#334155" font-weight="800">${p.c}µ</text><text data-r="cv" x="${mx}" y="${cy+r0+11}" font-size="10" text-anchor="middle" fill="#1d4ed8" font-weight="800"></text>`+(p.dead?`<text x="${mx}" y="${cy+5}" font-size="16" text-anchor="middle">💥</text>`:'');break;}
+      case 'LED':{const c=LEDC[p.col][1],br=p._br||0;s+=leg(a,b)+`<circle data-r="lg" cx="${mx}" cy="${my-18}" r="${18+br*26}" fill="${c}" opacity="${br>.04?.2+br*.4:0}" style="filter:blur(8px)" pointer-events="none"/><circle data-r="lb" cx="${mx}" cy="${my-16}" r="11" fill="${c}" opacity="${p.dead?.35:.5+Math.min(br,1)*.5}" stroke="${p.dead?'#111':'#fff8'}" stroke-width="2"/>${p.dead?`<text x="${mx}" y="${my-10}" font-size="14" text-anchor="middle">💨</text>`:''}<text x="${a.x}" y="${a.y-9}" font-size="10" fill="#b91c1c" text-anchor="middle" font-weight="800">+</text>`;break;}
+      case 'D':case 'Z':{const w=Math.min(28,Math.max(16,len-6));s+=leg(a,b)+rot(`<rect x="${-w/2}" y="-6" width="${w}" height="12" rx="4" fill="${p.t==='Z'?'#e58a1c':'#151515'}"/><rect x="${w/2-7}" y="-6" width="4" height="12" fill="${p.t==='Z'?'#111':'#d6dbe2'}"/>`);break;}
+      case 'NPN':case 'PNP':{const cx=(x1+x2)/2;s+=`<path d="M${x1-7},${y-4} V${y-26} Q${cx},${y-50} ${x2+7},${y-26} V${y-4} Z" fill="${p.dead?'#57534e':'#1f2937'}"/>${lbl(cx,y-25,p.t==='NPN'?'C1815':'A1015','#cbd5e1',9)}`+H.map((q,k)=>lbl(q.x,y-9,PL.NPN[k],'#9ca3af',8)).join('')+(p.dead?`<text x="${cx}" y="${y-34}" font-size="14" text-anchor="middle">💨</text>`:'');break;}
+      case 'BR':s+=`<rect x="${x1-10}" y="${y-36}" width="${x2-x1+20}" height="32" rx="4" fill="#1f2937"/>${lbl((x1+x2)/2,y-23,'CẦU DIODE','#cbd5e1',8)}`+H.map((q,k)=>lbl(q.x,y-9,PL.BR[k],k===0?'#fca5a5':k===3?'#93c5fd':'#e5e7eb',11)).join('');break;
+      case 'IC':{const n=icN(p.ic),yc=(RY.e+RY.f)/2,Lb=ICL[p.ic];
+        s+=`<rect x="${x1-12}" y="${RY.e+6}" width="${x2-x1+24}" height="${RY.f-RY.e-12}" rx="4" fill="${p.dead?'#3f3f46':'#111827'}"/><path d="M${x1-12},${yc-8} a8,8 0 0 1 0,16" fill="#374151"/><circle cx="${x1}" cy="${RY.f-17}" r="2.5" fill="#6b7280"/><text x="${(x1+x2)/2}" y="${yc+5}" fill="#e5e7eb" font-size="14" font-weight="800" text-anchor="middle">${p.ic}</text>`;
+        H.forEach((q,k)=>{const top=q.y===RY.e;s+=`<rect x="${q.x-3}" y="${top?RY.e-2:RY.f-8}" width="6" height="10" fill="#cbd5e1"/>`;const t=Lb?Lb[k]:(k+1===n?'VCC':k+1===n/2?'GND':'');if(t)s+=lbl(q.x,top?RY.e+16:RY.f-10,t,'#94a3b8',7);});
+        if(p.dead)s+=`<text x="${(x1+x2)/2+40}" y="${yc+5}" font-size="14">💨</text>`;break;}
+      case 'REG':{const R=REGS[p.reg],cx=(x1+x2)/2;s+=`<rect x="${x1-15}" y="${y-54}" width="${x2-x1+30}" height="14" rx="2" fill="#a8b0ba"/><circle cx="${cx}" cy="${y-47}" r="4" fill="#f1ede4"/><rect x="${x1-14}" y="${y-42}" width="${x2-x1+28}" height="36" rx="3" fill="#1f2937"/>${lbl(cx,y-26,p.reg,'#e5e7eb',11)}`+H.map((q,k)=>lbl(q.x,y-11,R.pl[k],'#94a3b8',7)).join('')+`<rect data-r="rh" x="${x1-14}" y="${y-42}" width="${x2-x1+28}" height="36" rx="3" fill="#ef4444" opacity="0" pointer-events="none"/>`;break;}
+      case 'BTN':case 'BNC':s+=leg(a,b)+`<rect x="${mx-16}" y="${my-16}" width="32" height="32" rx="4" fill="#1f2937"/><circle cx="${mx}" cy="${my}" r="${p.on?8:11}" fill="${p.t==='BNC'?(p.on?'#7f1d1d':'#dc2626'):(p.on?'#16a34a':'#ef4444')}" stroke="#000" stroke-width="2"/>`+(p.t==='BNC'&&!p.lb?lbl(mx,my+27,'NC','#7f1d1d',9):'');break;
+      case 'SW':s+=leg(a,b)+`<rect x="${mx-17}" y="${my-10}" width="34" height="20" rx="5" fill="#334155" stroke="#0f172a" stroke-width="2"/><rect x="${p.on?mx+1:mx-15}" y="${my-7}" width="14" height="14" rx="3" fill="${p.on?'#22c55e':'#e2e8f0'}"/>`+lbl(mx,my-14,p.on?'ON':'OFF',p.on?'#15803d':'#475569',9);break;
+      case 'RLY':{const xc=H[2].x,y0=y-30,cx=(x1+x2)/2;s+=`<rect x="${x1-14}" y="${y-62}" width="${x2-x1+28}" height="56" rx="5" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>${lbl(cx,y-49,'RƠ LE '+p.rv+'V','#fff',10)}
+          <path d="M${H[0].x},${y-15} V${y0} a4.67,4.67 0 0 1 9.33,0 a4.67,4.67 0 0 1 9.33,0 a4.67,4.67 0 0 1 9.33,0 V${y-15}" stroke="#93c5fd" stroke-width="1.6" fill="none"/>
+          <circle data-r="rl" cx="${x2+6}" cy="${y-53}" r="4" fill="#1e3a8a"/><circle cx="${H[3].x}" cy="${y0}" r="3" fill="#e5e7eb"/><circle cx="${H[4].x}" cy="${y0}" r="3" fill="#e5e7eb"/>
+          <line data-r="ra" x1="${xc}" y1="${y-15}" x2="${H[4].x}" y2="${y0}" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><line x1="${xc}" y1="${y-15}" x2="${xc}" y2="${y-6}" stroke="#93c5fd" stroke-width="1.6"/>`+H.map((q,k)=>lbl(q.x,y-9+(k>1&&k<4?0:0),PL.RLY[k],'#bfdbfe',7)).join('');break;}
+      case 'BUZ':s+=leg(a,b)+`<circle cx="${mx}" cy="${my-4}" r="16" fill="#111"/><circle cx="${mx}" cy="${my-4}" r="4" fill="#444"/><text x="${mx-10}" y="${my-9}" font-size="11" fill="#f87171" font-weight="900">+</text><text data-r="bz" x="${mx+17}" y="${my-16}" font-size="18" style="display:none" pointer-events="none">🔊</text>`;break;
+      case 'MOT':s+=leg(a,b)+`<circle cx="${mx}" cy="${my-6}" r="24" fill="#334155" stroke="#94a3b8" stroke-width="2"/><g data-r="fan" data-c="${mx} ${my-6}" transform="rotate(${p._ang||0} ${mx} ${my-6})"><path d="M${mx},${my-6} l0,-20 a8,8 0 0 1 8,14z M${mx},${my-6} l17,10 a8,8 0 0 1 -15,2z M${mx},${my-6} l-17,10 a8,8 0 0 1 7,-15z" fill="#e2e8f0"/></g><text x="${mx-22}" y="${my-24}" font-size="11" fill="#b91c1c" font-weight="900">+</text>`;break;
+      case 'LAMP':{const cy=my-14;s+=leg(a,b)+`<circle data-r="lg" cx="${mx}" cy="${cy}" r="22" fill="#fde047" opacity="0" style="filter:blur(9px)" pointer-events="none"/><rect x="${mx-7}" y="${cy+9}" width="14" height="10" rx="2" fill="#a8a29e"/><circle cx="${mx}" cy="${cy}" r="13" fill="#fefce8" fill-opacity=".6" stroke="#a8a29e" stroke-width="1.5"/><path data-r="lf" d="M${mx-5},${cy+9} V${cy} q2.5,-5 5,0 q2.5,-5 5,0 V${cy+9}" stroke="${p.dead?'#57534e':'#78350f'}" stroke-width="1.6" fill="none"${p.dead?' stroke-dasharray="3 3"':''}/>`+(p.dead?lbl(mx,cy-17,'ĐỨT','#7f1d1d',9):'');break;}
+      case 'TF':{const cy=my-38;s+=leg(a,{x:mx-14,y:cy+22})+leg(b,{x:mx+14,y:cy+22})+`<circle data-r="tg" cx="${mx}" cy="${cy}" r="38" fill="#f59e0b" opacity="0" style="filter:blur(10px)" pointer-events="none"/><rect x="${mx-38}" y="${cy-22}" width="76" height="44" rx="4" fill="#57534e" stroke="#292524" stroke-width="2"/><rect x="${mx-31}" y="${cy-16}" width="62" height="32" fill="#a8a29e"/><rect x="${mx-24}" y="${cy-12}" width="20" height="24" rx="3" fill="#b45309"/><rect x="${mx+4}" y="${cy-12}" width="20" height="24" rx="3" fill="#b45309"/>${lbl(mx-14,cy+4,'220V','#fff7ed',8)}${lbl(mx+14,cy+4,'12V~','#fff7ed',8)}`;break;}
+      case 'BUCK':case 'BOOST':{const bu=p.t==='BUCK',cx=(x1+x2)/2;s+=`<rect x="${x1-16}" y="${y-64}" width="${x2-x1+32}" height="58" rx="4" fill="${bu?'#1e40af':'#0f766e'}" stroke="#0b1736" stroke-width="2"/><rect x="${x1-9}" y="${y-58}" width="20" height="20" rx="3" fill="#111827"/><circle cx="${x1+1}" cy="${y-48}" r="6" fill="#374151"/>
+          <rect x="${cx-24}" y="${y-58}" width="42" height="16" rx="2" fill="#052e16"/><text data-r="mi" x="${cx-3}" y="${y-46}" font-size="11" fill="#4ade80" text-anchor="middle" font-family="monospace" font-weight="800">--</text>
+          <rect x="${x2-6}" y="${y-58}" width="14" height="14" rx="2" fill="#60a5fa"/><circle cx="${x2+1}" cy="${y-51}" r="3.5" fill="#fbbf24"/>${lbl(cx,y-27,bu?'LM2596 ▼':'MT3608 ▲','#e0f2fe',9)}`+H.map((q,k)=>lbl(q.x,y-11,PL.BUCK[k],'#e0f2fe',7)).join('');break;}
     }
-    if(['R','LED','D','Z','NTC','LDR','BTN','CAP','BUZ','MOT'].includes(p.t))s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="22"/>`;
+    if(p.lb){const ly=p.t==='MOT'?my+30:p.t==='SW'||p.t==='BTN'||p.t==='BNC'?my+28:my+22;s+=`<text x="${mx}" y="${ly}" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="900" paint-order="stroke" stroke="#f1ede4" stroke-width="3" pointer-events="none">${p.lb}</text>`;}
+    if(TWO.includes(p.t)&&p.t!=='wire')s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="22"/>`;
     return s+'</g>';}
-  function render(){let s=bg;
-    if(hover){const nd=nodeOf(hover);$$('.hl',svg);s+=`<g>`;['tp','tn','bn','bp',...ROWS].forEach(r=>{for(let c=1;c<=COLS;c++){const hh=r+c;if(nodeOf(hh)===nd&&(r.length===1||r[0]===hover[0])){const q=posH(hh);s+=`<rect x="${q.x-8}" y="${q.y-8}" width="16" height="16" rx="3" fill="rgba(34,211,238,.45)"/>`;}}});s+=`</g>`;}
-    const order=[...parts.keys()].sort((x,y)=>(parts[x].t==='wire')-(parts[y].t==='wire'));order.forEach(i=>s+=pDraw(parts[i],i));
-    pend.forEach(hh=>{const q=posH(hh);s+=`<circle cx="${q.x}" cy="${q.y}" r="9" fill="none" stroke="#22d3ee" stroke-width="3"/>`;});
-    svg.innerHTML=s+`<g class="prb"></g>`;reattach();}
-  function reattach(){if(!pr)return;['red','black'].forEach(c=>{const e=probeH[c]?svg.querySelector(`[data-h="${probeH[c]}"]`):null;pr.set(c,e);});}
-  window.bandsOf=window.bandsOf||(v=>{const DIG=['black','brown','red','orange','yellow','green','blue','violet','grey','white'];const e=Math.floor(Math.log10(v))-1;const d=Math.round(v/Math.pow(10,e));return[DIG[Math.floor(d/10)],DIG[d%10],DIG[e]||'gold','gold'];});
-  // netlist
-  function net(opt={}){const E=[];if(power&&!opt.noPower)E.push({t:'V',id:'SUP',p:'VP',n:'0',v:vs,rs:.3});
-    parts.forEach((p,i)=>{const n=p.h.map(nodeOf),id='p'+i;if(p.dead&&p.t!=='R')return;
-      switch(p.t){case 'wire':E.push({t:'R',id,a:n[0],b:n[1],r:amWire===p?.5:.02});break;case 'R':E.push({t:'R',id,a:n[0],b:n[1],r:p.v});break;
-        case 'LED':E.push({t:'D',id,a:n[0],k:n[1],vf:LEDC[p.col][2],rs:12});break;case 'D':E.push({t:'D',id,a:n[0],k:n[1],vf:.65,rs:.5});break;case 'Z':E.push({t:'D',id,a:n[0],k:n[1],vf:.7,rs:3,vz:5.1});break;
-        case 'NPN':E.push({t:'Q',id,e:n[0],c:n[1],b:n[2],beta:200});break;case 'PNP':E.push({t:'Q',id,e:n[0],c:n[1],b:n[2],beta:180,pnp:1});break;
-        case 'POT':E.push({t:'R',a:n[0],b:n[1],r:p.p*1e4+20},{t:'R',a:n[1],b:n[2],r:(1-p.p)*1e4+20});break;
-        case 'NTC':E.push({t:'R',id,a:n[0],b:n[1],r:ntcR(T)});break;case 'LDR':{const lux=Math.pow(10,-1+L/100*5);E.push({t:'R',id,a:n[0],b:n[1],r:clamp(2e4*Math.pow(lux/10,-.7),80,2e6)});break;}
-        case 'BTN':E.push({t:'SW',id,a:n[0],b:n[1],on:!!p.on});break;case 'CAP':E.push({t:'R',id,a:n[0],b:n[1],r:5e7});break;
-        case 'BUZ':E.push({t:'R',id,a:n[0],b:n[1],r:250});break;case 'MOT':E.push({t:'R',id,a:n[0],b:n[1],r:40});break;
-        case 'IC':{const ic=ICS[p.ic],pin=k=>nodeOf(p.h[k-1]);ic.g.forEach((g,k)=>{E.push({t:'G',id:id+'g'+k,f:ic.f,ins:g.length===3?[pin(g[0]),pin(g[1])]:[pin(g[0])],out:pin(g[g.length-1]),vcc:pin(14),gnd:pin(7)});});break;}}});
-    return E;}
-  function solve(){sol=Circuit.solve({el:net()});const supI=sol.I.SUP||0;
-    if(power&&supI>1.5){power=false;U.toast('⚠ <b>NGẮN MẠCH!</b> Dòng nguồn quá lớn – nguồn tự ngắt. Kiểm tra lại mạch.',4000);U.beep(150,500,.2,'sawtooth');return solve();}
-    let burn=false;parts.forEach((p,i)=>{const id='p'+i;p._st={};if(!power)return;const I=sol.I[id]||0;
-      if(p.t==='LED'){p._st.I=I;if(I>.045&&!p.dead){p.dead=true;burn=true;U.toast('💨 LED bị cháy do dòng quá lớn ('+si(I,'A',2)+') – cần điện trở hạn dòng!',4500);}}
-      if(p.t==='R'){p._st.P=I*I*p.v;}if(p.t==='BUZ'||p.t==='MOT')p._st.I=I;
-      if((p.t==='NPN'||p.t==='PNP')&&(sol.I[id+'.c']||0)>.6&&!p.dead){p.dead=true;burn=true;U.toast('🔥 Transistor bị cháy do quá dòng!',4000);}});
-    $('.pI',el).innerHTML=power?`Đang cấp ${vs} V · dòng nguồn ${si(supI,'A',3)}`:'Nguồn đang TẮT';if(burn)return solve();}
-  // đo
-  function measure(q){const hr=probeH.red,hb=probeH.black;
-    if(q.type==='dca'){if(!amWire||!power)return 0;const s2=Circuit.solve({el:net()});return Math.abs(s2.I['p'+parts.indexOf(amWire)]||0);}
-    if(!hr||!hb)return q.type==='ohm'||q.type==='diode'?Infinity:0;const nr=nodeOf(hr),nb=nodeOf(hb);
-    if(q.type==='dcv'){if(nr===nb)return 0;const s2=Circuit.solve({el:[...net(),{t:'R',a:nr,b:nb,r:1e7}]});return s2.v(nr)-s2.v(nb);}
-    if(q.type==='acv')return 0;
-    if(q.type==='ohm'){if(power){if(!el._w){el._w=1;U.toast('⚠ Tắt nguồn trước khi đo điện trở!');}return U.rnd(0,900);}el._w=0;if(nr===nb)return .02;const s2=Circuit.solve({el:[...net({noPower:true}),{t:'I',p:nr,n:nb,i:1e-6}]},{forceOff:true});const R=(s2.v(nr)-s2.v(nb))/1e-6;return R>1e8||R<0?Infinity:R;}
-    if(q.type==='diode'){if(power)return U.rnd(0,1);if(nr===nb)return 0;const s2=Circuit.solve({el:[...net({noPower:true}),{t:'V',p:'_m',n:nb,v:2.8,rs:2800},{t:'R',a:'_m',b:nr,r:1}]});return Math.min(2.8,s2.v(nr)-s2.v(nb));}
-    return 0;}
-  // thao tác
-  function place(t,hs,extra={}){if(t==='IC'&&hs.length===1){const c=parseH(hs[0]).c;hs=[];for(let k=0;k<7;k++)hs.push('f'+(c+k));for(let k=6;k>=0;k--)hs.push('e'+(c+k));}const p=Object.assign({t,h:hs},extra);if(t==='R'&&p.v==null)p.v=vSel;if(t==='LED'&&!p.col)p.col=colSel;if(t==='POT'&&p.p==null)p.p=.5;if(t==='IC'&&!p.ic)p.ic=icSel;if(t==='wire'&&p.col==null)p.col=(wc++)%WCOL.length;
-    if(hs.some(x=>!parseH(x))){U.toast('Vị trí cắm không hợp lệ');return false;}if(hs.some(occupied)){U.toast('Lỗ đã có chân linh kiện khác');return false;}parts.push(p);dirty=true;return true;}
+  function render(){
+    L2.innerHTML=parts.slice().sort((x,y)=>(x.t==='wire')-(y.t==='wire')).map(pDraw).join('');
+    parts.forEach(p=>{const g=L2.querySelector(`[data-p="${p.uid}"]`);p._g=g;p._r={};if(g)g.querySelectorAll('[data-r]').forEach(x=>p._r[x.dataset.r]=x);});
+    L3.innerHTML=pend.map(hh=>{const q=posH(hh);return `<circle cx="${q.x}" cy="${q.y}" r="9" fill="none" stroke="#22d3ee" stroke-width="3" pointer-events="none"/>`;}).join('');
+    live(0,true);}
+  function drawHover(){if(!hover){L1.innerHTML='';return;}const nd=nodeOf(hover);let s='';
+    ALLR.forEach(r=>{if(r.length>1&&r[0]!==hover[0])return;for(let c=1;c<=COLS;c++){const hh=r+c;if(nodeOf(hh)===nd){const q=posH(hh);s+=`<rect x="${q.x-8}" y="${q.y-8}" width="16" height="16" rx="3" fill="rgba(34,211,238,.45)" pointer-events="none"/>`;}}});L1.innerHTML=s;}
+  /* hiệu ứng sống: chỉ đổi thuộc tính, không vẽ lại */
+  function live(dt,force){
+    let buz=false;
+    for(const p of parts){const r=p._r;if(!r)continue;
+      switch(p.t){
+        case 'LED':{const br=p.dead?0:clamp(Math.sqrt(Math.max(0,p._I||0)/.015),0,1.2);if(force||Math.abs(br-(p._br||0))>.015){p._br=br;if(r.lg){r.lg.setAttribute('r',(18+br*26).toFixed(1));r.lg.setAttribute('opacity',br>.04?(.2+br*.4).toFixed(2):0);}if(r.lb)r.lb.setAttribute('opacity',p.dead?.35:(.5+Math.min(br,1)*.5).toFixed(2));}break;}
+        case 'LAMP':{const br=p.dead?0:clamp((p._P||0)/3,0,1.3);if(force||Math.abs(br-(p._br||0))>.015){p._br=br;r.lg.setAttribute('opacity',(br*.85).toFixed(2));r.lg.setAttribute('r',(16+br*20).toFixed(1));if(!p.dead)r.lf.setAttribute('stroke',br>.05?`hsl(${30+br*25},100%,${45+br*30}%)`:'#78350f');}break;}
+        case 'BUZ':{const on=!p.dead&&(p._I||0)>.004;if(on)buz=true;if(force||on!==p._on){p._on=on;r.bz.style.display=on?'':'none';}break;}
+        case 'MOT':{const I=p._I||0;if(I>.02&&dt){p._ang=((p._ang||0)+dt*clamp((I-.02)*4000,0,1400))%360;r.fan.setAttribute('transform',`rotate(${p._ang.toFixed(1)} ${r.fan.dataset.c})`);}break;}
+        case 'RLY':{if(force||p._on!==!!p.on){p._on=!!p.on;const H=p.h.map(posH);r.ra.setAttribute('x2',H[p.on?3:4].x);r.rl.setAttribute('fill',p.on?'#f87171':'#1e3a8a');}break;}
+        case 'BUCK':case 'BOOST':{const t=(p.vo||0)>.05?(p.vo).toFixed(1)+'V':'--';if(force||t!==p._t){p._t=t;r.mi.textContent=t;}break;}
+        case 'R':{const o=p.dead?0:clamp(((p._P||0)-.25)/1.2,0,.8);if(force||Math.abs(o-(p._o||0))>.02){p._o=o;r.rh.setAttribute('opacity',o.toFixed(2));}break;}
+        case 'REG':{const o=clamp(((p._P||0)-1)/2,0,.6);if(force||Math.abs(o-(p._o||0))>.02){p._o=o;r.rh.setAttribute('opacity',o.toFixed(2));}break;}
+        case 'NTC':if(force||p._T!==T){p._T=T;r.nt.textContent=T+'°C';}break;
+        case 'POT':if(force||p._p!==p.p){p._p=p.p;const k=r.pk.getAttribute('transform').split(' ');k[0]=`rotate(${-225+270*p.p}`;r.pk.setAttribute('transform',k.join(' '));}break;
+        case 'CAP':{const v=p.vc||0,t=Math.abs(v)>.05&&!p.dead?dec(v,Math.abs(v)<10?2:1)+' V':'';if(force||t!==p._t){p._t=t;r.cv.textContent=t;}break;}
+        case 'TF':{const o=power?.35:0;if(force||o!==p._o){p._o=o;r.tg.setAttribute('opacity',o);}break;}
+      }}
+    if(buz&&dt){bzAcc+=dt;if(bzAcc>.32){bzAcc=0;U.beep(2400,140,.035,'square');}}else bzAcc=.3;
+  }
+  /* ---------- netlist ---------- */
+  function net(o){o=o||{};
+    const par=new Map(),rk=x=>x==='0'?2:x==='VP'?1:0,fd=x=>{while(par.has(x))x=par.get(x);return x;};
+    const un=(a,b)=>{a=fd(a);b=fd(b);if(a===b)return;if(rk(a)>=rk(b))par.set(b,a);else par.set(a,b);};
+    for(const p of parts)if(p.t==='wire'&&p!==amWire)un(nodeOf(p.h[0]),nodeOf(p.h[1]));
+    const N=hid=>fd(nodeOf(hid)),E=[],tr=!o.st,hh=o.h||.002;
+    if(tr&&power&&vs>0)E.push({t:'V',id:'SUP',p:'_S',n:'0',v:vs,rs:.05},{t:'D',id:'SUPD',a:'_S',k:N('tp1'),vf:.001,rs:.25});
+    if(tr&&probeH.red&&probeH.black&&(meter.mode==='dcv'||meter.mode==='acv'))E.push({t:'R',id:'MTR',a:N(probeH.red),b:N(probeH.black),r:1e7});
+    for(const p of parts){const id='p'+p.uid,n=p.h.map(N);
+      if(p.dead&&p.t!=='R'&&p.t!=='CAP')continue; // linh kiện hỏng coi như hở mạch
+      switch(p.t){
+        case 'wire':E.push({t:'R',id,a:n[0],b:n[1],r:.05});break; // dây đang mắc ampe kế
+        case 'R':E.push({t:'R',id,a:n[0],b:n[1],r:p.dead?1e9:p.v*(p.tol||1)});break;
+        case 'POT':E.push({t:'R',id:id+'a',a:n[0],b:n[1],r:p.p*1e4+20},{t:'R',id:id+'b',a:n[1],b:n[2],r:(1-p.p)*1e4+20});break;
+        case 'NTC':E.push({t:'R',id,a:n[0],b:n[1],r:window.ntcR(T)});break;
+        case 'LDR':E.push({t:'R',id,a:n[0],b:n[1],r:ldrR(L)});break;
+        case 'CAP':if(p.dead||!tr)E.push({t:'R',id,a:n[0],b:n[1],r:1e9});else E.push({t:'C',id,a:n[0],b:n[1],c:p.c*1e-6*(p.tol||1),v0:p.vc||0,h:hh});break;
+        case 'LED':E.push({t:'D',id,a:n[0],k:n[1],vf:LEDC[p.col][2],rs:12});break;
+        case 'D':E.push({t:'D',id,a:n[0],k:n[1],vf:.65,rs:.5});break;
+        case 'Z':E.push({t:'D',id,a:n[0],k:n[1],vf:.7,rs:3,vz:5.1});break;
+        case 'NPN':E.push({t:'Q',id,e:n[0],c:n[1],b:n[2],beta:200});break;
+        case 'PNP':E.push({t:'Q',id,e:n[0],c:n[1],b:n[2],beta:180,pnp:1});break;
+        case 'BR':[[1,0],[2,0],[3,1],[3,2]].forEach(([x,z],k)=>E.push({t:'D',id:id+'d'+k,a:n[x],k:n[z],vf:.7,rs:.3}));break;
+        case 'IC':icEl(p,id,n,E);break;
+        case 'REG':{const R=REGS[p.reg],m=p.reg==='7805'?{vi:n[0],vg:n[1],vo:n[2]}:{vg:n[0],vo:n[1],vi:n[2]};E.push(Object.assign({t:'REG',id,vref:R.vref,drop:R.drop,rq:R.rq},m));break;}
+        case 'BTN':case 'SW':E.push({t:'SW',id,a:n[0],b:n[1],on:!!p.on});break;
+        case 'BNC':E.push({t:'SW',id,a:n[0],b:n[1],on:!p.on});break;
+        case 'RLY':{const R=RLYS[p.rv],k='_k'+p.uid;if(tr)E.push({t:'L',id:id+'L',a:n[0],b:k,l:R.l,i0:p.il||0,h:hh},{t:'R',id:id+'r',a:k,b:n[1],r:R.r});else E.push({t:'R',id:id+'r',a:n[0],b:n[1],r:R.r});
+          E.push({t:'SW',id:id+'no',a:n[2],b:n[3],on:!!p.on},{t:'SW',id:id+'nc',a:n[2],b:n[4],on:!p.on});break;}
+        case 'BUZ':E.push({t:'D',id,a:n[0],k:n[1],vf:1.2,rs:220});break;
+        case 'MOT':E.push({t:'R',id,a:n[0],b:n[1],r:40});break;
+        case 'LAMP':E.push({t:'R',id,a:n[0],b:n[1],r:48});break;
+        case 'TF':if(tr&&power)E.push({t:'V',id,p:n[0],n:n[1],v:TFV*Math.sin(2*Math.PI*50*tSim),rs:.8});else E.push({t:'R',id,a:n[0],b:n[1],r:1.2});break;
+        case 'BUCK':case 'BOOST':{E.push({t:'R',id:id+'g',a:n[2],b:n[1],r:.01});
+          if(tr){const vin=Math.max(1,p.vin||0);E.push({t:'R',id:id+'i',a:n[0],b:n[1],r:1/((p.pin||0)/(vin*vin)+.005/vin)});
+            if((p.vo||0)>.05)E.push({t:'V',id:id+'o',p:n[3],n:n[1],v:p.vo,rs:.15});else E.push({t:'R',id:id+'o',a:n[3],b:n[1],r:1e6});}
+          else E.push({t:'R',id:id+'i',a:n[0],b:n[1],r:2e4},{t:'R',id:id+'o',a:n[3],b:n[1],r:1e6});break;}
+      }}
+    return {E,N};}
+  function icEl(p,id,n,E){const pin=k=>n[k-1];
+    if(LOGIC[p.ic]){const [f,g]=LOGIC[p.ic];g.forEach((q,k)=>E.push({t:'G',id:id+'g'+k,f,ins:q.length===3?[pin(q[0]),pin(q[1])]:[pin(q[0])],out:pin(q[q.length-1]),vcc:pin(14),gnd:pin(7)}));}
+    else if(p.ic==='NE555')E.push({t:'T5',id,g1:pin(1),tr:pin(2),o3:pin(3),r4:pin(4),cv:pin(5),th:pin(6),ds:pin(7),v8:pin(8)});
+    else if(p.ic==='LM358')E.push({t:'OA',id:id+'a',ip:pin(3),im:pin(2),o:pin(1),vp:pin(8),vn:pin(4)},{t:'OA',id:id+'b',ip:pin(5),im:pin(6),o:pin(7),vp:pin(8),vn:pin(4)});
+    else if(p.ic==='ULN2003'){const g=pin(8),com=pin(9);for(let k=0;k<7;k++){const i=pin(1+k),o=pin(16-k);E.push({t:'D',id:id+'i'+k,a:i,k:g,vf:1.2,rs:2700},{t:'VSW',id:id+'s'+k,a:o,b:g,ct:i,rf:g,th:1.4,ron:3,vo:.8},{t:'D',id:id+'f'+k,a:o,k:com,vf:.8,rs:1});}}}
+  /* ---------- mô phỏng theo bước thời gian ---------- */
+  function solveStep(hh){const nt=net({h:hh});return {r:Circuit.solve({el:nt.E},{state:S,v0:V0||undefined}),N:nt.N};}
+  function simStep(hh){tSim+=hh;
+    let {r,N}=solveStep(hh);
+    if(kickCheck(r,N,hh))({r,N}=solveStep(hh));
+    V0=r.V;lastR=r;lastN=N;post(r,N,hh);}
+  function kickCheck(r,N,hh){let k=false;
+    for(const p of parts){if(p.t!=='RLY'||p.dead)continue;const In=p.rv/RLYS[p.rv].r,i0=p.il||0;if(Math.abs(i0)<.05*In)continue;
+      const vc=r.v(N(p.h[0]))-r.v(N(p.h[1]));if(vc*Math.sign(i0)>-.3)continue;
+      // cuộn dây đang trả năng lượng: thay cuộn cảm bằng nguồn dòng i0 để xem mạch có đường xả (diode dập) hay không
+      const nt=net({h:hh}),E=nt.E.filter(e=>e.id!=='p'+p.uid+'L');E.push({t:'I',id:'KI',p:'_k'+p.uid,n:nt.N(p.h[0]),i:i0});
+      const r2=Circuit.solve({el:E},{state:Object.assign({},S),v0:V0||undefined});
+      if(Math.abs(r2.v(nt.N(p.h[0]))-r2.v(nt.N(p.h[1])))>60){k=true;p.il=0;
+        for(const q of parts){if(q.dead)continue;
+          if((q.t==='NPN'||q.t==='PNP')&&Math.abs(r2.I['p'+q.uid+'.vce']||0)>50)hit(q,'Transistor');
+          if(q.t==='IC'&&q.ic==='ULN2003'){const g=nt.N(q.h[7]);for(let i=0;i<7;i++)if(r2.v(nt.N(q.h[15-i]))-r2.v(g)>50){hit(q,'IC ULN2003');break;}}}}}
+    return k;}
+  function hit(p,nm){p.kick=(p.kick||0)+1;
+    if(p.kick>=3)burn(p,`🔥 ${nm} bị <b>đánh thủng</b> do điện áp cảm ứng của cuộn rơ le! Phải mắc <b>diode dập</b> ngược song song cuộn dây.`);
+    else ev('kick'+p.uid,`⚡ Khi ngắt, cuộn rơ le sinh <b>xung điện áp cảm ứng hàng trăm vôn</b> đặt lên ${nm.replace(/^T/,'t')} (lần ${p.kick}/3). Hãy mắc diode dập ngược song song cuộn dây!`);}
+  function burn(p,msg){if(p.dead)return;p.dead=true;dirtyR=true;ev('burn'+p.uid,msg);U.beep(220,260,.12,'sawtooth');}
+  function trip(msg){power=false;updPw();supE=tfE=0;ev('trip',msg);U.beep(150,500,.2,'sawtooth');}
+  function post(r,N,hh){
+    const k1=Math.min(1,hh/.05),k3=Math.min(1,hh/.03),kR=Math.min(1,hh/.3);
+    const iS=power&&vs>0?(r.I.SUPD||0):0;supE+=(iS-supE)*k1;supA+=iS;
+    for(const p of parts){const id='p'+p.uid;
+      switch(p.t){
+        case 'LED':case 'BUZ':{const I=r.I[id]||0;p._ia+=I;p._e=(p._e||0)+(I-(p._e||0))*k3;if(p.t==='LED'&&p._e>.045&&!p.dead)burn(p,'💨 LED bị cháy do dòng quá lớn ('+si(p._e,'A',2)+') – cần điện trở hạn dòng!');break;}
+        case 'MOT':case 'LAMP':{const I=r.I[id]||0,Pw=I*I*(p.t==='MOT'?40:48);p._ia+=Math.abs(I);p._pa+=Pw;if(p.t==='LAMP'){p._e=(p._e||0)+(Pw-(p._e||0))*Math.min(1,hh/.1);if(p._e>7&&!p.dead)burn(p,'💥 Bóng đèn bị <b>đứt dây tóc</b> do quá áp ('+dec(p._e,1)+' W)!');}break;}
+        case 'R':{const I=r.I[id]||0,Pw=I*I*p.v;p._pa+=Pw;p._e=(p._e||0)+(Pw-(p._e||0))*kR;if(p._e>3&&!p.dead)burn(p,'🔥 Điện trở bị cháy do quá công suất ('+dec(p._e,1)+' W, loại 1/4 W)!');break;}
+        case 'NPN':case 'PNP':{const ic=Math.abs(r.I[id+'.c']||0);p._ia+=ic;p._e=(p._e||0)+(ic-(p._e||0))*k1;if(p._e>.8&&!p.dead)burn(p,'🔥 Transistor bị cháy do quá dòng ('+si(p._e,'A',2)+')!');break;}
+        case 'CAP':if(!p.dead){const v=r.v(N(p.h[0]))-r.v(N(p.h[1]));p.vc=v;if(v<-1.5)burn(p,'💥 Tụ hóa bị phồng/nổ do cắm <b>ngược cực</b>!');else if(v>30)burn(p,'💥 Tụ hóa bị nổ do quá điện áp định mức (25 V)!');}break;
+        case 'RLY':{p.il=r.I[id+'L']||0;const In=p.rv/RLYS[p.rv].r,a=Math.abs(p.il),on=p.on?a>.25*In:a>.6*In;if(on!==!!p.on){p.on=on;clickSnd=true;}break;}
+        case 'REG':{const R=r.I[id]||0,vi=r.v(N(p.h[p.reg==='7805'?0:2])),vo=r.v(N(p.h[p.reg==='7805'?2:1]));p._pa+=Math.max(0,(vi-vo)*R);break;}
+        case 'TF':{const I=Math.abs(r.I[id]||0);tfA+=I;tfE+=(I-tfE)*k1;break;}
+        case 'BUCK':case 'BOOST':{const vin=r.v(N(p.h[0]))-r.v(N(p.h[1]));p.vin=vin;const io=(p.vo||0)>.05?(r.I[id+'o']||0):0;p.io=io;p.pin=Math.max(0,(p.vo||0)*io)/.9;
+          if(p.t==='BUCK'){const on=vin>4.5;p.vo=on?clamp(Math.min(p.set,vin-1.2),0,40):0;}else{p.vo=vin>2.5?Math.max(p.set,vin-.4):Math.max(0,vin-.4);}break;}
+      }}
+    if(power&&supE>1.5)trip('⚠ <b>NGẮN MẠCH / QUÁ TẢI!</b> Dòng nguồn DC > 1,5 A – nguồn tự ngắt. Kiểm tra lại mạch.');
+    if(power&&tfE>2.5)trip('⚠ <b>Biến áp quá tải / chập thứ cấp</b> – cầu chì đứt, nguồn tự ngắt.');
+    // lưu mẫu cho đồng hồ & dao động ký
+    const pv=probeH.red&&probeH.black?r.v(N(probeH.red))-r.v(N(probeH.black)):0;
+    HT[hp]=tSim;HV[hp]=pv;HI[hp]=amWire?(r.I['p'+amWire.uid]||0):0;hp=(hp+1)%HN;if(hn<HN)hn++;}
+  function advance(dt){
+    if(!parts.length){lastR=null;return;}
+    const dyn=parts.some(isDynP),hasTF=power&&parts.some(p=>p.t==='TF');
+    let n=1;if(dyn)n=clamp(Math.ceil(dt/(hasTF?.0005:.002)),1,hasTF?40:25);
+    const hh=Math.max(dt,.001)/n;
+    for(const p of parts){p._ia=0;p._pa=0;}supA=0;tfA=0;
+    for(let k=0;k<n;k++)simStep(hh);
+    for(const p of parts){p._I=p._ia/n;p._P=p._pa/n;}supI=supA/n;tfI=tfA/n;}
+  function flush(){
+    if(clickSnd){clickSnd=false;U.beep(130,30,.14,'square');}
+    let k=0;evq.forEach(m=>{if(k++<2)toast(m);});evq.clear();}
+  /* ---------- đo ---------- */
+  function hstat(Wd,arr){let s=0,s2=0,c=0;for(let k=1;k<=hn;k++){const i=(hp-k+HN)%HN;if(tSim-HT[i]>Wd)break;const v=arr[i];s+=v;s2+=v*v;c++;}return c?{m:s/c,rms:Math.sqrt(Math.max(0,s2/c-(s/c)*(s/c)))}:null;}
+  function measure(q){
+    if(q.type==='dca'){if(!amWire)return 0;const st=hstat(.25,HI);return st?Math.abs(st.m):0;}
+    if(q.type==='ohm'||q.type==='diode')return stMeasure(q.type);
+    if(!probeH.red||!probeH.black)return 0;
+    const st=hstat(q.type==='acv'?.2:.25,HV);if(!st)return 0;return q.type==='acv'?st.rms:st.m;}
+  function stMeasure(type){const hr=probeH.red,hb=probeH.black;if(!hr||!hb)return Infinity;
+    if(power){if(!el._w){el._w=1;U.toast('⚠ <b>Tắt nguồn</b> trước khi đo điện trở / diode!');}return type==='ohm'?U.rnd(0,900):U.rnd(0,1);}el._w=0;
+    const {E,N}=net({st:1}),nr=N(hr),nb=N(hb);if(nr===nb)return type==='ohm'?.02:0;
+    if(type==='ohm'){const s2=Circuit.solve({el:[...E,{t:'I',id:'MI',p:nr,n:nb,i:1e-6}]},{forceOff:true});const R=(s2.v(nr)-s2.v(nb))/1e-6;return R>1e8||R<0?Infinity:R;}
+    const s2=Circuit.solve({el:[...E,{t:'V',id:'MV',p:'_m',n:nb,v:2.8,rs:2800},{t:'R',id:'MR',a:'_m',b:nr,r:1}]});return Math.min(2.8,s2.v(nr)-s2.v(nb));}
+  /* ---------- dao động ký ---------- */
+  const cx2=osc.getContext('2d');
+  function scope(){const w=osc.width,hgt=osc.height;cx2.fillStyle='#04130b';cx2.fillRect(0,0,w,hgt);
+    cx2.strokeStyle='rgba(74,222,128,.14)';cx2.lineWidth=1;cx2.beginPath();for(let i=1;i<10;i++){cx2.moveTo(i*w/10,0);cx2.lineTo(i*w/10,hgt);}for(let i=1;i<4;i++){cx2.moveTo(0,i*hgt/4);cx2.lineTo(w,i*hgt/4);}cx2.stroke();
+    if(!probeH.red||!probeH.black){oT.textContent='Gắn que đỏ và que đen vào mạch để xem dạng sóng.';return;}
+    const ac=power&&parts.some(p=>p.t==='TF'),Wd=ac?.04:4,t0=tSim-Wd;const xs=[],vs2=[];let mn=1e9,mx=-1e9,sm=0;
+    for(let k=1;k<=hn;k++){const i=(hp-k+HN)%HN;if(HT[i]<t0)break;xs.push(HT[i]);vs2.push(HV[i]);}
+    if(vs2.length<2){oT.textContent='';return;}
+    for(const v of vs2){sm+=v;if(v<mn)mn=v;if(v>mx)mx=v;}const mean=sm/vs2.length,off=scAC?mean:0;
+    let lo=scAC?mn-mean:Math.min(0,mn),hi=scAC?mx-mean:Math.max(0,mx);if(hi-lo<(scAC?.02:.5)){const c=(hi+lo)/2,d=scAC?.01:.25;lo=c-d;hi=c+d;}const pad=(hi-lo)*.1;lo-=pad;hi+=pad;
+    const Y=v=>hgt-(v-off-lo)/(hi-lo)*hgt;
+    if(lo<0&&hi>0){cx2.strokeStyle='rgba(255,255,255,.28)';cx2.beginPath();cx2.moveTo(0,Y(off));cx2.lineTo(w,Y(off));cx2.stroke();}
+    cx2.strokeStyle='#fbbf24';cx2.lineWidth=3;cx2.lineJoin='round';cx2.beginPath();
+    for(let k=xs.length-1;k>=0;k--){const x=(xs[k]-t0)/Wd*w,yy=Y(vs2[k]);if(k===xs.length-1)cx2.moveTo(x,yy);else cx2.lineTo(x,yy);}cx2.stroke();
+    oT.innerHTML=`${ac?'4 ms':'0,4 s'}/ô · max <b>${dec(mx,2)} V</b> · min <b>${dec(mn,2)} V</b>${scAC?` · gợn đỉnh-đỉnh <b>${si(mx-mn,'V',2)}</b>`:''}`;}
+  /* ---------- thao tác ---------- */
+  function dipHoles(c,n){const hs=[];for(let k=0;k<n/2;k++)hs.push('f'+(c+k));for(let k=n/2-1;k>=0;k--)hs.push('e'+(c+k));return hs;}
+  function place(t,hs,extra){extra=extra||{};
+    if(t==='IC'&&hs.length===1){const pp=parseH(hs[0]);hs=dipHoles(pp.c,icN(extra.ic||icSel));}
+    const p=Object.assign({t,h:hs,uid:uidN++},extra);
+    if(t==='R'&&p.v==null)p.v=vSel;if(t==='R')p.tol=1+(Math.random()-.5)*.02;
+    if(t==='CAP'){if(p.c==null)p.c=cSel;p.tol=1+(Math.random()-.5)*.1;}
+    if(t==='LED'&&!p.col)p.col=colSel;if(t==='POT'&&p.p==null)p.p=.5;if(t==='IC'&&!p.ic)p.ic=icSel;if(t==='REG'&&!p.reg)p.reg=regSel;if(t==='RLY'&&!p.rv)p.rv=rlySel;
+    if(t==='BUCK'&&p.set==null)p.set=5;if(t==='BOOST'&&p.set==null)p.set=12;if(t==='wire'&&p.col==null)p.col=(wc++)%WCOL.length;
+    if(hs.some(x=>!parseH(x))){U.toast('Vị trí cắm không hợp lệ');return null;}
+    if(hs.some(occupied)){U.toast('Lỗ đã có chân linh kiện khác');return null;}
+    parts.push(p);dirtyR=true;dirtyC=true;return p;}
+  function remove(p){parts=parts.filter(q=>q!==p);if(amWire===p)amWire=null;if(sel===p)sel=null;if(pressed===p)pressed=null;dirtyR=dirtyC=true;showSel();}
   function clickHole(hid){const pp=parseH(hid);
-    if(tool==='probe'){probeH[probe]=hid;reattach();probe=probe==='red'?'black':'red';tb();return;}
-    if(['NPN','PNP','POT'].includes(tool)){if(pp.c>COLS-2||pp.r.length>1){U.toast('Hãy cắm vào vùng giữa, còn đủ 3 cột');return;}place(tool,[hid,pp.r+(pp.c+1),pp.r+(pp.c+2)]);render();return;}
-    if(tool==='IC'){if(pp.r!=='e'||pp.c>COLS-6){U.toast('Bấm vào lỗ ở hàng e (IC bắc qua rãnh giữa)');return;}const hs=[];for(let k=0;k<7;k++)hs.push('f'+(pp.c+k));for(let k=6;k>=0;k--)hs.push('e'+(pp.c+k));place('IC',hs);render();return;}
-    if(NPIN[tool]===2){pend.push(hid);if(pend.length===2){if(pend[0]!==pend[1])place(tool,pend.slice());pend=[];}render();}}
-  function nearHole(e){const pt=U.svgPt(e,svg);let best=null,bd=15;['tp','tn','bn','bp',...ROWS].forEach(r=>{const y=RY[r];if(Math.abs(y-pt.y)>bd)return;const c=Math.round((pt.x-X0)/P)+1;if(c<1||c>COLS)return;const d=Math.hypot(xOf(c)-pt.x,y-pt.y);if(d<bd){bd=d;best=r+c;}});return best;}
-  svg.addEventListener('pointerdown',e=>{const nh=nearHole(e);const hEl=nh?{dataset:{h:nh}}:null;const pEl=e.target.closest('.pt');
-    if(tool==='del'&&pEl){const i=+pEl.dataset.p;if(parts[i]===amWire)amWire=null;parts.splice(i,1);sel=null;dirty=true;render();return;}
-    if(tool==='probe'&&pEl&&parts[+pEl.dataset.p].t==='wire'&&meter.mode==='dca'){amWire=parts[+pEl.dataset.p];dirty=true;render();return;}
-    if(tool==='sel'&&pEl){const i=+pEl.dataset.p,p=parts[i];sel=i;if(p.t==='BTN'){p.on=!p.on;dirty=true;U.beep(p.on?900:600,40,.08);}if(p.t==='POT'){p.p=(p.p+.1)>1.001?0:+(p.p+.1).toFixed(2);dirty=true;}ctl();render();return;}
-    if(hEl&&!(tool==='sel'||tool==='del'))clickHole(hEl.dataset.h);});
-  svg.addEventListener('pointermove',e=>{const nh=nearHole(e);if(nh!==hover){hover=nh;render();}});
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tool=b.dataset.t;pend=[];tb();$('.dTx',el).innerHTML='💡 '+hint[tool];}
-    const pb=e.target.closest('[data-pb]');if(pb){probe=pb.dataset.pb;tb();}
-    const v=e.target.closest('.vS [data-v]');if(v){vs=+v.dataset.v;$$('.vS button',el).forEach(x=>x.classList.toggle('on',x===v));dirty=true;}
-    if(e.target.closest('.pw')){power=!power;$('.pw',el).textContent=power?'⏻ TẮT':'⏻ BẬT';$('.pw',el).classList.toggle('sol',power);dirty=true;U.beep(power?700:400,80,.1);}
-    if(e.target.closest('.dGo')){startDemo(false);}if(e.target.closest('.dNx')){nextStep();}if(e.target.closest('.dAll')){startDemo(true);}
-    if(e.target.closest('.dClr')){parts=[];demo=null;amWire=null;probeH={red:null,black:null};pr.clear();dirty=true;render();$('.dTx',el).innerHTML='Bảng đã trống. Chọn công cụ để lắp mạch tự do.';}});
-  function ctl(){const has=t=>parts.some(p=>p.t===t);let s='';if(has('NTC'))s+=`<div class="row ac" style="gap:8px"><span class="sm">🌡 Nhiệt độ NTC</span><input type="range" min="0" max="60" value="${T}" class="cT" style="flex:1"><b class="cTo">${T} °C</b></div>`;
-    if(has('LDR'))s+=`<div class="row ac" style="gap:8px"><span class="sm">☀ Ánh sáng</span><input type="range" min="0" max="100" value="${L}" class="cL" style="flex:1"></div>`;
-    const pots=parts.filter(p=>p.t==='POT');pots.forEach((p,k)=>{s+=`<div class="row ac" style="gap:8px"><span class="sm">🎛 Biến trở ${k+1}</span><input type="range" min="0" max="100" value="${Math.round(p.p*100)}" data-pot="${parts.indexOf(p)}" style="flex:1"></div>`;});
-    $('.ctlx',el).innerHTML=s;const cT=$('.cT',el);if(cT)cT.oninput=()=>{T=+cT.value;$('.cTo',el).textContent=T+' °C';dirty=true;};const cL=$('.cL',el);if(cL)cL.oninput=()=>{L=+cL.value;dirty=true;};
-    $$('[data-pot]',el).forEach(r=>r.oninput=()=>{parts[+r.dataset.pot].p=+r.value/100;dirty=true;});}
-  function startDemo(all){const k=$('.dm',el).value;demo=DEMOS[k];parts=[];amWire=null;probeH={red:null,black:null};pr.clear();power=false;$('.pw',el).textContent='⏻ BẬT';$('.pw',el).classList.remove('sol');vs=demo.v;$$('.vS button',el).forEach(x=>x.classList.toggle('on',+x.dataset.v===vs));stepI=0;
-    if(all){while(stepI<demo.steps.length-1)nextStep(true);}nextStep();}
-  function nextStep(silent){if(!demo)return;if(stepI>=demo.steps.length){return;}const [sp,tx]=demo.steps[stepI];stepI++;
-    if(sp){const o=Object.assign({},sp);const t=o.t,hs=o.h;delete o.t;delete o.h;place(t,hs,o);}ctl();render();
-    $('.dTx',el).innerHTML=`<b style="color:var(--acc)">Bước ${stepI}/${demo.steps.length}:</b> ${tx}`;
-    if(sp&&!silent){const g=svg.querySelector(`.pt[data-p="${parts.length-1}"]`);if(g){g.animate([{transform:'translateY(-60px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});}}}
-  // khởi tạo
-  tb();$$('.vS button',el).forEach(x=>x.classList.toggle('on',+x.dataset.v===vs));
-  meter=Meter.DMM($('.mh',el),{mode:'dcv',ri:2,h:'78%',funcs:['off','dcv','ohm','diode','dca'],defRange:{dcv:2,ohm:2,dca:2}});
-  pr=Meter.Probes(el);pr.setMeter(meter);
+    if(tool==='probe'){probeH[probe]=hid;pr.set(probe,holeEl(hid));probe=probe==='red'?'black':'red';hn=0;tb();return;}
+    if(tool==='IC'){const n=icN(icSel);if(pp.r!=='e'||pp.c>COLS-n/2+1){U.toast('Bấm vào lỗ ở <b>hàng e</b>, còn đủ '+n/2+' cột (IC bắc qua rãnh giữa)');return;}place('IC',dipHoles(pp.c,n),{ic:icSel});return;}
+    const k=NP[tool];
+    if(k){if(pp.r.length>1||pp.c>COLS-k+1){U.toast(`Hãy cắm vào vùng giữa, còn đủ ${k} cột liền nhau`);return;}const hs=[];for(let i=0;i<k;i++)hs.push(pp.r+(pp.c+i));if(flip)hs.reverse();place(tool,hs);return;}
+    if(TWO.includes(tool)){pend.push(hid);if(pend.length===2){if(pend[0]!==pend[1])place(tool,pend.slice());pend=[];}dirtyR=true;}}
+  function nearHole(e){const pt=U.svgPt(e,svg);let best=null,bd=15;ALLR.forEach(r=>{const yy=RY[r];if(Math.abs(yy-pt.y)>bd)return;const c=Math.round((pt.x-X0)/P)+1;if(c<1||c>COLS)return;const d=Math.hypot(xOf(c)-pt.x,yy-pt.y);if(d<bd){bd=d;best=r+c;}});return best;}
+  svg.addEventListener('pointerdown',e=>{
+    const pEl=e.target.closest('.pt'),p=pEl?parts.find(q=>q.uid===+pEl.dataset.p):null;
+    if(tool==='del'){if(p)remove(p);return;}
+    if(tool==='probe'&&p&&p.t==='wire'&&meter.mode==='dca'){amWire=p;hn=0;dirtyR=true;return;}
+    if(tool==='sel'){sel=p||null;
+      if(p){if(p.t==='BTN'||p.t==='BNC'){p.on=true;pressed=p;U.beep(900,40,.08);}
+        else if(p.t==='SW'){p.on=!p.on;U.beep(p.on?1000:700,35,.08);}
+        else if(p.t==='POT'){p.p=(p.p+.1)>1.001?0:+(p.p+.1).toFixed(2);const r=ctlx.querySelector(`[data-pot="${p.uid}"]`);if(r){r.value=Math.round(p.p*100);ctlOut();}}}
+      dirtyR=true;showSel();return;}
+    const nh=nearHole(e);if(nh)clickHole(nh);});
+  const release=()=>{if(pressed){pressed.on=false;pressed=null;dirtyR=true;}};
+  window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+  svg.addEventListener('pointermove',e=>{const nh=nearHole(e);if(nh!==hover){hover=nh;drawHover();}});
+  svg.addEventListener('pointerleave',()=>{hover=null;drawHover();});
+  /* ---------- thanh công cụ ---------- */
+  function tb(){
+    $('.bbC',el).innerHTML=CATS.map((c,i)=>`<button data-cat="${i}" class="${i===cat?'on':''}">${c[0]}</button>`).join('');
+    let s=CATS[cat][1].map(k=>`<button class="btn sm ${tool===k?'on':'gh'}" data-t="${k}">${TN[k]}</button>`).join('');
+    const opt=(o,list,cur,lab)=>`<select class="inp" data-o="${o}">${list.map(([v,t])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${t}</option>`).join('')}</select>`;
+    if(tool==='R')s+=opt('R',RV.map(r=>[r,ohm(r)]),vSel);
+    if(tool==='CAP')s+=opt('C',CVS.map(c=>[c,c+' µF']),cSel);
+    if(tool==='LED')s+=opt('L',Object.keys(LEDC).map(c=>[c,LEDC[c][0]]),colSel);
+    if(tool==='IC')s+=opt('I',Object.keys(ICD).map(c=>[c,c+' – '+ICD[c]]),icSel);
+    if(tool==='REG')s+=opt('G',[['7805','7805 (cố định 5 V)'],['LM317','LM317 (điều chỉnh)']],regSel);
+    if(tool==='RLY')s+=opt('Y',[[12,'Cuộn 12 V'],[5,'Cuộn 5 V']],rlySel);
+    if(NP[tool])s+=`<button class="btn sm ${flip?'on':'gh'}" data-flip="1" title="Lật ngược thứ tự chân">⇄ Lật</button>`;
+    if(tool==='probe')s+=`<button class="btn sm ${probe==='red'?'on':'gh'}" data-pb="red">● Que đỏ</button><button class="btn sm ${probe==='black'?'on':'gh'}" data-pb="black">● Que đen</button><button class="btn sm gh" data-pb="x">✖ Gỡ que</button>`;
+    $('.bbT',el).innerHTML=s;showSel();}
+  function setTool(t){tool=t;pend=[];dirtyR=true;const ci=CATS.findIndex(c=>c[1].includes(t));if(ci>=0)cat=ci;tb();}
+  function showSel(){bbH.innerHTML=sel&&parts.includes(sel)?'🔍 '+pInfo(sel):'💡 '+(HINT[tool]||'');}
+  function pInfo(p){const r=lastR,N=lastN,V=(i,j)=>r&&N?r.v(N(p.h[i]))-r.v(N(p.h[j])):0,id='p'+p.uid;
+    const ded=p.dead?' <b class="bad">(đã hỏng)</b>':'';
+    switch(p.t){
+      case 'R':return `<b>Điện trở ${ohm(p.v)}</b>${ded} – U = ${dec(V(0,1),2)} V · I = ${si(Math.abs(V(0,1))/p.v,'A',3)} · P = ${si(p._P||0,'W',2)}`;
+      case 'LED':return `<b>LED ${LEDC[p.col][0].toLowerCase()}</b>${ded} – U = ${dec(V(0,1),2)} V · I = ${si(Math.max(0,p._I||0),'A',3)}`;
+      case 'CAP':return `<b>Tụ hóa ${p.c} µF / 25 V</b>${ded} – U = ${dec(p.vc||0,2)} V`;
+      case 'NPN':case 'PNP':return `<b>Transistor ${p.t==='NPN'?'NPN C1815':'PNP A1015'}</b>${ded} – I<sub>C</sub> = ${si(r?Math.abs(r.I[id+'.c']||0):0,'A',3)} · U<sub>CE</sub> = ${dec(r?Math.abs(r.I[id+'.vce']||0):0,2)} V · U<sub>BE</sub> = ${dec(Math.abs(V(2,0)),2)} V`;
+      case 'RLY':return `<b>Rơ le ${p.rv} V</b> (cuộn ${RLYS[p.rv].r} Ω) – I cuộn = ${si(Math.abs(p.il||0),'A',3)} · ${p.on?'COM–NO <b>đóng</b>':'COM–NC đóng'}`;
+      case 'BUCK':case 'BOOST':return `<b>${p.t==='BUCK'?'Module giảm áp LM2596':'Module tăng áp MT3608'}</b> – U vào ${dec(p.vin||0,1)} V → U ra ${dec(p.vo||0,2)} V · I ra ${si(Math.abs(p.io||0),'A',3)}`;
+      case 'REG':{const vi=p.reg==='7805'?V(0,1):V(2,0),vo=p.reg==='7805'?V(2,1):V(1,0);return `<b>IC ổn áp ${p.reg}</b> – U vào ${dec(vi,2)} V · U ra ${dec(vo,2)} V · P tỏa nhiệt ${si(p._P||0,'W',2)}`;}
+      case 'IC':return `<b>IC ${p.ic}</b>${ded} – ${ICD[p.ic]}${ICL[p.ic]?'':' (chân 14 = V<sub>CC</sub>, chân 7 = GND)'}`;
+      case 'TF':return `<b>Biến áp 220 V / 12 V~</b> – U đỉnh ≈ 17 V, f = 50 Hz · I = ${si(tfI,'A',2)}`;
+      case 'MOT':case 'LAMP':return `<b>${TN[p.t]}</b>${ded} – U = ${dec(Math.abs(V(0,1)),2)} V · I = ${si(p._I||0,'A',3)}`;
+      case 'NTC':return `<b>NTC 10 kΩ</b> ở ${T} °C: R = ${ohm(window.ntcR(T))}`;
+      case 'LDR':return `<b>Quang trở</b>: R = ${ohm(ldrR(L))}`;
+      case 'POT':return `<b>Biến trở 10 kΩ</b> – con chạy ${Math.round(p.p*100)} %: R<sub>1-W</sub> = ${ohm(p.p*1e4+20)}`;
+      case 'wire':return `<b>Dây nối</b>${amWire===p?' – đang mắc ampe kế':''}`;
+      default:return `<b>${TN[p.t]||p.t}</b>${ded}`;}}
+  el.addEventListener('click',e=>{const tg=e.target;
+    const c=tg.closest('[data-cat]');if(c){cat=+c.dataset.cat;tool=CATS[cat][1][0];pend=[];dirtyR=true;tb();return;}
+    const b=tg.closest('[data-t]');if(b){setTool(b.dataset.t);return;}
+    const pb=tg.closest('[data-pb]');if(pb){if(pb.dataset.pb==='x'){probeH={red:null,black:null};pr.clear();hn=0;probe='red';}else probe=pb.dataset.pb;tb();return;}
+    if(tg.closest('[data-flip]')){flip=!flip;tb();return;}
+    const v=tg.closest('.vS [data-v]');if(v){setVs(+v.dataset.v);return;}
+    const om=tg.closest('.oM [data-o]');if(om){scAC=om.dataset.o==='ac';$$('.oM button',el).forEach(x=>x.classList.toggle('on',x===om));return;}
+    if(tg.closest('.pw')){setPower(!power);U.beep(power?700:400,80,.1);return;}
+    if(tg.closest('.dGo'))load($('.dm',el).value,false);else if(tg.closest('.dNx'))nextStep();else if(tg.closest('.dAll'))load($('.dm',el).value,true);
+    else if(tg.closest('.dClr')){clearBoard();demo=null;if(!vs)setVs(9);dTx.innerHTML='Bảng đã trống. Chọn linh kiện trên thanh công cụ để lắp mạch tự do.';}});
+  el.addEventListener('change',e=>{const s=e.target.closest('[data-o]');if(!s||s.tagName!=='SELECT')return;const v=s.value;
+    ({R:()=>vSel=+v,C:()=>cSel=+v,L:()=>colSel=v,I:()=>icSel=v,G:()=>regSel=v,Y:()=>rlySel=+v}[s.dataset.o]||(()=>0))();});
+  function setVs(v){vs=v;$$('.vS button',el).forEach(x=>x.classList.toggle('on',+x.dataset.v===vs));}
+  function updPw(){const b=$('.pw',el);b.textContent=power?'⏻ TẮT':'⏻ BẬT';b.classList.toggle('sol',power);}
+  function setPower(on){power=!!on;supE=tfE=0;updPw();}
+  /* ---------- thanh trượt ---------- */
+  const rowC=(l,inp,o)=>`<div class="row ac" style="gap:8px;margin-top:5px"><span style="font-size:15px;white-space:nowrap;color:var(--muted)">${l}</span><div class="f1" style="display:flex">${inp}</div>${o}</div>`;
+  function ctl(){const has=t=>parts.some(p=>p.t===t);let s='';
+    if(has('NTC'))s+=rowC('🌡 Nhiệt độ',`<input type="range" min="0" max="60" value="${T}" data-c="T">`,`<b class="co" data-co="T" style="min-width:52px">${T} °C</b>`);
+    if(has('LDR'))s+=rowC('☀ Ánh sáng',`<input type="range" min="0" max="100" value="${L}" data-c="L">`,`<b class="co" data-co="L" style="min-width:52px">${L} %</b>`);
+    parts.filter(p=>p.t==='POT').forEach((p,k)=>s+=rowC('🎛 Biến trở '+(k+1),`<input type="range" min="0" max="100" value="${Math.round(p.p*100)}" data-pot="${p.uid}">`,`<b class="co" data-co="p${p.uid}" style="min-width:52px">${Math.round(p.p*100)} %</b>`));
+    parts.filter(p=>p.t==='BUCK'||p.t==='BOOST').forEach(p=>{const bu=p.t==='BUCK';s+=rowC(bu?'▼ Đặt áp LM2596':'▲ Đặt áp MT3608',`<input type="range" min="${bu?1.3:5}" max="${bu?20:28}" step=".1" value="${p.set}" data-set="${p.uid}">`,`<b class="co" data-co="s${p.uid}" style="min-width:52px">${dec(p.set,1)} V</b>`);});
+    ctlx.innerHTML=s;}
+  function ctlOut(){$$('[data-co]',ctlx).forEach(o=>{const k=o.dataset.co;if(k==='T')o.textContent=T+' °C';else if(k==='L')o.textContent=L+' %';else{const p=parts.find(q=>q.uid===+k.slice(1));if(!p)return;o.textContent=k[0]==='p'?Math.round(p.p*100)+' %':dec(p.set,1)+' V';}});}
+  ctlx.addEventListener('input',e=>{const t=e.target;
+    if(t.dataset.c==='T')T=+t.value;else if(t.dataset.c==='L')L=+t.value;
+    else if(t.dataset.pot){const p=parts.find(q=>q.uid===+t.dataset.pot);if(p)p.p=+t.value/100;}
+    else if(t.dataset.set){const p=parts.find(q=>q.uid===+t.dataset.set);if(p)p.set=+t.value;}
+    ctlOut();if(sel)showSel();});
+  /* ---------- mạch mẫu ---------- */
+  function clearBoard(){parts=[];amWire=null;sel=null;pressed=null;pend=[];probeH={red:null,black:null};pr.clear();S={};V0=null;hn=0;setPower(false);dirtyR=dirtyC=true;}
+  function load(k,all){const d=DM[k];if(!d)return;$('.dm',el).value=k;clearBoard();demo=d;setVs(d.v);
+    if(d.init){if(d.init.T!=null)T=d.init.T;if(d.init.L!=null)L=d.init.L;}
+    stepI=0;if(all){while(stepI<d.steps.length-1)nextStep(true);}nextStep(!!all);}
+  function nextStep(silent){if(!demo)return;if(stepI>=demo.steps.length){dTx.innerHTML+=' <b style="color:var(--ok)">✔ Đã lắp xong.</b>';return;}
+    const [sp,tx]=demo.steps[stepI];stepI++;let p=null;
+    if(sp){const o=Object.assign({},sp),t=o.t,hs=o.h.slice();delete o.t;delete o.h;p=place(t,hs,o);}
+    const last=stepI>=demo.steps.length;
+    dTx.innerHTML=`<b style="color:var(--acc)">${demo.num} Bước ${stepI}/${demo.steps.length}:</b> ${tx}`;
+    if(last){if(demo.meas)attachProbes(demo.meas);setTool('sel');$('.pw',el).animate([{boxShadow:'0 0 0 0 rgba(250,204,21,.9)'},{boxShadow:'0 0 0 14px rgba(250,204,21,0)'}],{duration:900,iterations:3});}
+    if(p&&!silent){render();dirtyR=false;if(p._g)p._g.animate([{transform:'translateY(-60px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});}}
+  function attachProbes(m){probeH={red:m.red,black:m.black};pr.set('red',holeEl(m.red));pr.set('black',holeEl(m.black));meter.set(m.mode||'dcv',m.ri!=null?m.ri:2);hn=0;}
+  /* ---------- khởi tạo ---------- */
+  const meter=Meter.DMM($('.mh',el),{mode:'dcv',ri:2,h:'70%',funcs:['off','dcv','acv','ohm','diode','dca'],defRange:{dcv:2,acv:1,ohm:2,dca:2},
+    onChange:m=>{if(m.mode!=='dca'&&amWire){amWire=null;dirtyR=true;}hn=Math.min(hn,0);}});
+  const pr=Meter.Probes(el);pr.setMeter(meter);
+  tb();setVs(vs);updPw();
   if(el.dataset.demo)$('.dm',el).value=el.dataset.demo;
-  render();$('.dTx',el).innerHTML='💡 Chọn một <b>mạch mẫu</b> rồi bấm “Lắp từng bước”, hoặc tự chọn linh kiện trên thanh công cụ để lắp mạch tự do. Di chuột lên lỗ để thấy các lỗ được nối thông với nhau.';
-  let acc=0;
-  U.anim(el,(t,dt)=>{if(dirty){dirty=false;solve();render();ctl();}acc+=dt;
-    const mot=parts.filter(p=>p.t==='MOT');if(mot.length&&power){mot.forEach(p=>{const I=(p._st&&p._st.I)||0;p._ang=(p._ang||0)+dt*clamp((I-.02)*4000,0,1400);const g=svg.querySelector(`.pt[data-p="${parts.indexOf(p)}"] .fanR`);if(g)g.setAttribute('transform',`rotate(${p._ang} ${g.dataset.c})`);});}
-    if(parts.some(p=>p.t==='BUZ'&&p._st&&p._st.I>.004)&&acc>.5){acc=0;U.beep(2400,120,.04,'square');}
-    meter.update(dt,measure);pr.draw();});
+  dTx.innerHTML=`💡 Chọn một trong <b>${DL.length} mạch mẫu</b> rồi bấm “Lắp từng bước” (hoặc “Lắp nhanh”), hoặc chọn linh kiện trên thanh công cụ để lắp mạch tự do.`;
+  if(el.dataset.auto&&el.dataset.demo)load(el.dataset.demo,true);
+  U.anim(el,(t,dt)=>{try{
+    if(dirtyC){dirtyC=false;ctl();}
+    if(dirtyR){dirtyR=false;render();}
+    advance(dt);flush();if(dirtyR){dirtyR=false;render();}
+    live(dt);infoAcc+=dt;if(infoAcc>.25){infoAcc=0;
+      let s=power?(vs>0?`DC ${vs} V: <b>${si(Math.max(0,supI),'A',2)}</b>`:'DC: tắt'):'Nguồn đang <b>TẮT</b>';
+      if(parts.some(p=>p.t==='TF'))s+=power?` · Biến áp 12 V~: <b>${si(tfI,'A',2)}</b>`:' · Biến áp: chưa cấp điện';
+      pI.innerHTML=s;if(sel)showSel();}
+    scope();meter.update(dt,measure);pr.draw();
+  }catch(err){console.error('bboard',err);}});
+  // móc kiểm thử / điều khiển từ slide khác
+  el._bb={load,get parts(){return parts},setPower,setVs,setT:v=>{T=v;ctlOut();},setL:v=>{L=v;},measure,press:(uid,on)=>{const p=parts.find(q=>q.uid===uid);if(p){p.on=on;dirtyR=true;}},
+    run(sec,dt){dt=dt||1/60;for(let t=0;t<sec;t+=dt){advance(dt);flush();}live(dt);},get res(){return lastR},get N(){return lastN},meter,get t(){return tSim}};
   return {show(){setTimeout(()=>pr.draw(),120);}};
+};
+/* ---------- Thư viện mạch mẫu (slide danh mục) ---------- */
+window.BB={open(k){const el=document.querySelector('[data-w~="bboard"][data-lib]');if(!el)return;const s=el.closest('.slide');const i=APP.slides.indexOf(s);if(i>=0)APP.go(i);
+  setTimeout(()=>{if(el._bb)el._bb.load(k,true);},80);},list:DL};
+W.bblib=function(el){
+  el.innerHTML=`<div class="bblib">${GROUPS.map(([g,gn])=>`<div class="bbg"><div class="bbgh">${gn}</div>${DL.filter(d=>d.g===g).map(d=>`<button class="bbi" data-k="${d.k}"><b>${dName(d)}</b><span>${d.d}</span></button>`).join('')}</div>`).join('')}</div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)window.BB.open(b.dataset.k);});
+  return {};
 };
 })();
 
