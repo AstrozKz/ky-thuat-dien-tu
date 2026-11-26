@@ -574,6 +574,21 @@ body.mob .ctl select,body.mob .ctl .inp{max-width:100%}
 .bbi span{display:block;font-size:14.5px;color:var(--muted);line-height:1.3}
 .bbi:hover{border-color:var(--acc);background:var(--panel2);transform:translateX(3px)}
 body.mob .bblib{columns:1;height:auto}
+/* ---- đồng hồ kim: quy trình đo điện trở ---- */
+.zkB{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:14px;color:#cbd5e1}
+.zkB .btn{padding:5px 11px;font-size:15px;touch-action:none;user-select:none}
+.vomP .vP button{font-size:14px;padding:6px 10px;white-space:nowrap}
+.vSt{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.3}
+.vSt li{display:flex;gap:8px;align-items:flex-start;padding:3px 8px;border-radius:8px;color:var(--muted);transition:background .25s,color .25s}
+.vSt li>b{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;margin-top:1px}
+.vSt li.ok{color:#86efac}.vSt li.ok>b{background:#16a34a;border-color:#16a34a;color:#fff;font-size:0}.vSt li.ok>b::after{content:'✔';font-size:12px}
+.vSt li.cur{color:var(--text);background:rgba(34,211,238,.10)}.vSt li.cur>b{border-color:var(--acc);color:var(--acc)}
+.vN{font-size:14.5px;line-height:1.3;min-height:42px;padding:6px 10px;border-radius:8px;background:rgba(148,163,184,.08);color:var(--muted)}
+.vN.bad{color:#fecaca;background:rgba(239,68,68,.14);border-left:3px solid #ef4444}.vN.ok{color:#bbf7d0;background:rgba(34,197,94,.10);border-left:3px solid #22c55e}.vN.tip{color:#fde68a;background:rgba(250,204,21,.09);border-left:3px solid #facc15}
+.pzr{display:flex;justify-content:space-around;margin-top:8px}
+.pz{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:4px 12px;border-radius:8px;border:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.pz:hover{border-color:var(--acc)}.pz .an{display:flex;height:10px}.pz i{display:block;width:8px;height:8px}
+.vomP .vomw>.vomF{order:-3}.vomP .vomw>.vomR{order:-2}.vomP .vomw>.vomC{order:-1;min-height:24px}
 
 </style>
 </head>
@@ -1023,7 +1038,8 @@ body.mob .bblib{columns:1;height:auto}
           <li>Chọn thang Ω (×1, ×10, ×1k, ×10k) sao cho kim chỉ <b>khoảng giữa</b> mặt số</li>
           <li><b>Chập 2 que</b>, vặn núm “0 Ω ADJ” cho kim chỉ đúng 0 Ω (mỗi lần đổi thang phải chỉnh lại)</li>
           <li>Đặt que đo vào 2 chân điện trở, đọc số trên <b>vạch Ω</b> (vạch trên cùng, ngược chiều)</li>
-          <li>Giá trị = <b>số chỉ × hệ số thang</b>. Ví dụ kim chỉ 22 ở thang ×100 → 2,2 kΩ</li>
+          <li>Giá trị = <b>số chỉ × hệ số thang</b>. Ví dụ kim chỉ 4,7 ở thang ×1k → 4,7 kΩ</li>
+          <li>Đo xong: <b>tháo que</b>, xoay chuyển mạch về <b>OFF</b> (tránh hết pin)</li>
         </ol>
         <div class="note warn rv l" style="font-size:17px">Ở thang Ω của đồng hồ kim, <b>que đen nối cực dương (+) của pin</b> bên trong – ngược với đồng hồ số. Ghi nhớ khi đo diode, transistor!</div>
       </div>
@@ -3506,7 +3522,7 @@ function DMM(host,opt={}){
     if(!ol&&dp>0){const pos=start+(dp-(neg?1:0))-1;s+=`<rect x="${70+pos*46+36}" y="134" width="6" height="6" fill="${on}"/>`;}
     lcd.innerHTML=s;$('.lcdU',box).textContent=st.mode==='off'?'':unit;
     cap.innerHTML=st.mode==='off'?'Xoay núm để chọn chức năng':ol?'<b style="color:#fbbf24">“1” = quá thang (OL)</b> → tăng thang / hở mạch':(txt?`<b>${txt.replace('.',',')} ${unit}</b>`:'');}
-  const api={el:box,get mode(){return st.mode},get range(){const r=DF[st.mode].r;return r?r[st.ri][0]:0},get ri(){return st.ri},
+  const api={el:box,get mode(){return st.mode},get ri(){return st.ri},get k(){return kOf()},f:0,get range(){const r=DF[st.mode].r;return r?r[st.ri][0]:0},get ri(){return st.ri},
     set(m,ri){st.mode=m;st.ri=ri!=null?ri:(DF[m].r?Math.min(st.ri,DF[m].r.length-1):0);if(m!==st._last)st.ri=ri!=null?ri:(opt.defRange&&opt.defRange[m]!=null?opt.defRange[m]:0);st._last=m;buttons();st.acc=1;if(opt.onChange)opt.onChange(api);},
     jack(c){return $('.jk-'+c,box);},
     update(dt,measure){if(st.mode==='off'){st.shown={txt:'',unit:''};paint();return;}st.acc+=dt;if(st.acc<.3)return;st.acc=0;
@@ -3522,7 +3538,7 @@ const VF={off:{n:'OFF'},dcv:{n:'DCV',r:[[2.5,'2.5'],[10,'10'],[50,'50'],[250,'25
   dcma:{n:'DCmA',r:[[.0025,'2.5m'],[.025,'25m'],[.25,'250m']]},ohm:{n:'Ω',r:[[1,'×1'],[10,'×10'],[1000,'×1k'],[10000,'×10k']]}};
 const OHM_LBL=[0,1,2,3,5,10,15,20,30,50,100,200,500,1000,2000];
 function VOM(host,opt={}){
-  const st={mode:opt.mode||'ohm',ri:opt.ri!=null?opt.ri:1,ang:-50,vel:0,zero:{},k:1};
+  const st={mode:opt.mode||'ohm',ri:opt.ri!=null?opt.ri:1,ang:-50,vel:0,zero:{},k:1,z:0};
   const CX=180,CY=300,A0=-50,A1=50;
   const box=h('div',{class:'vomw',style:'display:flex;flex-direction:column;align-items:center;gap:6px;height:100%'});
   const pa=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[CX+r*Math.cos(a),CY+r*Math.sin(a)];};
@@ -3543,29 +3559,38 @@ function VOM(host,opt={}){
    <line class="ndl" x1="${CX}" y1="${CY}" x2="${CX}" y2="${CY-232}" stroke="#111" stroke-width="2.6" stroke-linecap="round"/><rect x="18" y="200" width="324" height="30" fill="#1c1f24"/><circle cx="${CX}" cy="${CY}" r="0"/>
    <text x="180" y="222" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="800" letter-spacing="2">ANALOG MULTITESTER</text>
    <circle cx="180" cy="330" r="62" fill="#111827" stroke="#374151" stroke-width="3"/><g class="vk" style="transition:transform .35s;transform-origin:180px 330px"><rect x="172" y="272" width="16" height="116" rx="8" fill="#4b5563"/><path d="M180,276 l-7,14 h14z" fill="#fbbf24"/></g>
-   <circle cx="300" cy="300" r="20" fill="#374151"/><text x="300" y="336" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="800">0Ω ADJ</text>
+   <g class="zk" style="cursor:${opt.zeroKnob?'grab':'default'};touch-action:none"><circle cx="300" cy="300" r="22" fill="#374151" stroke="#6b7280" stroke-width="2"/><line class="zki" x1="300" y1="300" x2="300" y2="282" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/></g><text x="300" y="336" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="800">0Ω ADJ</text>
    <circle class="jk-black" cx="70" cy="430" r="14" fill="#111" stroke="#9ca3af" stroke-width="4"/><text x="70" y="410" text-anchor="middle" fill="#e5e7eb" font-size="12" font-weight="800">− COM</text>
    <circle class="jk-red" cx="290" cy="430" r="14" fill="#111" stroke="#ef4444" stroke-width="4"/><text x="290" y="410" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="800">+</text></svg>
    <div class="vomF" style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center"></div><div class="vomR" style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:34px"></div>
    <div class="vomC sm" style="text-align:center;min-height:26px;font-size:17px"></div>`;
   host.appendChild(box);
   const allow=opt.funcs||Object.keys(VF);
-  function buttons(){$('.vomF',box).innerHTML=allow.map(k=>`<button class="btn sm ${st.mode===k?'on':'gh'}" data-f="${k}" style="padding:5px 10px;font-size:15px">${VF[k].n}</button>`).join('')+(st.mode==='ohm'?`<button class="btn sm" data-z="1" style="padding:5px 10px;font-size:15px">⊙ Chỉnh 0Ω</button>`:'');
+  function buttons(){$('.vomF',box).innerHTML=allow.map(k=>`<button class="btn sm ${st.mode===k?'on':'gh'}" data-f="${k}" style="padding:5px 10px;font-size:15px">${VF[k].n}</button>`).join('')+(opt.zeroKnob?`<span class="zkB"><button class="btn sm" data-zk="-1" title="Xoay núm 0Ω ADJ sang trái (giữ để xoay nhanh)">◀</button><b>0Ω ADJ</b><button class="btn sm" data-zk="1" title="Xoay núm 0Ω ADJ sang phải (giữ để xoay nhanh)">▶</button></span>`:st.mode==='ohm'?`<button class="btn sm" data-z="1" style="padding:5px 10px;font-size:15px">⊙ Chỉnh 0Ω</button>`:'');
     const r=VF[st.mode].r;$('.vomR',box).innerHTML=r?r.map((x,i)=>`<button class="btn sm ${i===st.ri?'on':'gh'}" data-r="${i}" style="padding:4px 9px;font-size:14px;font-family:var(--mono)">${x[1]}</button>`).join(''):'';
     const ang={off:-120,dcv:-70,acv:-20,dcma:30,ohm:90}[st.mode]+(st.ri*10);$('.vk',box).style.transform=`rotate(${ang}deg)`;}
   box.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){st.mode=f.dataset.f;st.ri=st.mode==='ohm'?1:Math.min(st.ri,(VF[st.mode].r||[0]).length-1);buttons();if(opt.onChange)opt.onChange(api);return;}
     const r=e.target.closest('[data-r]');if(r){st.ri=+r.dataset.r;buttons();if(opt.onChange)opt.onChange(api);return;}
     if(e.target.closest('[data-z]')){st.zero[st.ri]=1;st.k=1;U.toast('Đã chập que và chỉnh kim về 0 Ω');}});
-  const kOf=()=>st.zero[st.ri]?1:[.94,.97,.93,1.04][st.ri];
-  const api={el:box,get mode(){return st.mode},get range(){const r=VF[st.mode].r;return r?r[st.ri][0]:0},
+  const K0=[.94,.97,.93,1.04];// sai lệch riêng của từng thang Ω (pin yếu, điện trở trong) – mỗi lần đổi thang phải chỉnh lại 0 Ω
+  const kOf=()=>opt.zeroKnob?K0[st.ri]+.12*st.z:st.zero[st.ri]?1:K0[st.ri];
+  function knob(dz){const z0=st.z;st.z=clamp(st.z+dz,-1,1);if(st.z===z0)return;$('.zki',box).setAttribute('transform',`rotate(${(st.z*135).toFixed(1)} 300 300)`);if(opt.onKnob)opt.onKnob(st.z-z0);}
+  if(opt.zeroKnob){let rep=null,rept=null,drag=null;const stop=()=>{clearTimeout(rept);clearInterval(rep);rep=rept=null;drag=null;};
+    box.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-zk]');
+      if(b){e.preventDefault();const d=+b.dataset.zk*.01;knob(d);let n=0;rept=setTimeout(()=>{rep=setInterval(()=>{n++;knob(d*(n>12?4:1));},60);},350);return;}
+      if(e.target.closest('.zk')){e.preventDefault();drag={x:e.clientX,y:e.clientY};}});
+    window.addEventListener('pointermove',e=>{if(!drag)return;const dz=((e.clientX-drag.x)-(e.clientY-drag.y))*.003;drag={x:e.clientX,y:e.clientY};knob(dz);});
+    window.addEventListener('pointerup',stop);window.addEventListener('pointercancel',stop);
+    $('.zk',box).addEventListener('wheel',e=>{e.preventDefault();knob(e.deltaY<0?.01:-.01);},{passive:false});}
+  const api={el:box,get mode(){return st.mode},get ri(){return st.ri},get k(){return kOf()},f:0,get range(){const r=VF[st.mode].r;return r?r[st.ri][0]:0},
     get E(){return st.ri===3?9:3},get Rin(){return 20*api.range},jack(c){return $('.jk-'+c,box);},
     update(dt,measure){let f=0,cap='';
       if(st.mode==='ohm'){const I=measure?measure({type:'aohm',E:api.E,Rin:api.Rin,mult:api.range}):0;f=(I||0)*api.Rin/api.E*kOf();
-        if(f>0.015){const rx=api.Rin*(1/f-1);cap=`Kim chỉ ≈ <b>${dec(rx/api.range,rx/api.range<10?1:0)}</b> × ${VF.ohm.r[st.ri][1].replace('×','')} = <b>${si(Math.max(0,rx),'Ω',2)}</b>`;}else cap='Kim không lên (∞)';
-        if(!st.zero[st.ri])cap+=' <span style="color:#fbbf24">· chưa chỉnh 0Ω</span>';}
+        if(f>1.007)cap='Kim <b>vượt quá vạch 0 Ω</b> (bên phải)';else if(f>.995)cap='Kim chỉ đúng <b>0 Ω</b>';else if(f>0.015){const rx=api.Rin*(1/f-1);cap=`Kim chỉ ≈ <b>${dec(rx/api.range,rx/api.range<10?1:0)}</b> × ${VF.ohm.r[st.ri][1].replace('×','')} = <b>${si(Math.max(0,rx),'Ω',2)}</b>`;}else cap='Kim không lên (∞)';
+        if(!opt.zeroKnob&&!st.zero[st.ri])cap+=' <span style="color:#fbbf24">· chưa chỉnh 0Ω</span>';}
       else if(st.mode!=='off'){const t={dcv:'dcv',acv:'acv',dcma:'dca'}[st.mode];const v=measure?measure({type:t,range:api.range}):0;f=(v||0)/api.range;
         if(f<-0.02)cap='<b class="bad">Kim quay ngược!</b> Đảo lại que đo';else cap=`Kim chỉ ${dec(f*100,0)}% thang ${VF[st.mode].r[st.ri][1]} → <b>${st.mode==='dcma'?si(f*api.range,'A',2):dec(f*api.range,2)+' V'}</b>`;}
-      const tgt=clamp(f,-.06,1.06);const ta=fA(tgt);const acc=320*(ta-st.ang)-24*st.vel;st.vel+=acc*dt;st.ang+=st.vel*dt;st.ang=clamp(st.ang,A0-5,A1+5);
+      api.f=f;const tgt=clamp(f,-.06,1.06);const ta=fA(tgt);const acc=320*(ta-st.ang)-24*st.vel;st.vel+=acc*dt;st.ang+=st.vel*dt;st.ang=clamp(st.ang,A0-5,A1+5);
       $('.ndl',box).setAttribute('transform',`rotate(${st.ang} ${CX} ${CY})`);$('.vomC',box).innerHTML=cap;}};
   buttons();return api;
 }
@@ -3590,22 +3615,72 @@ W.vomDemo=function(el){
   const cap=el.dataset.mode==='cap';
   const RS=[[['red','red','black','gold'],22],[['brown','black','red','gold'],1000],[['yellow','violet','red','gold'],4700],[['brown','black','orange','gold'],10000],[['orange','orange','yellow','gold'],330000],[['brown','green','brown','gold'],150]];
   const CS=[['Tụ 100 µF tốt',100e-6,Infinity,0],['Tụ 100 µF bị rò',100e-6,6e4,0],['Tụ 100 µF bị chập',100e-6,.5,0],['Tụ 100 µF bị khô',3e-6,Infinity,0],['Tụ 1 µF tốt',1e-6,Infinity,0]];
+  const STEPS=['Xoay chuyển mạch về thang <b>Ω</b> phù hợp','<b>Chập 2 que</b>, xoay núm <b>0Ω ADJ</b> cho kim về đúng 0 Ω','Tách que, đặt vào <b>2 đầu điện trở</b>','Đọc: số trên vạch Ω × hệ số thang (kim ở <b>khoảng giữa</b>)','Đo xong: <b>tháo que</b>, xoay về <b>OFF</b>'];
   let ri=2,ci=0,Vc=0,pol=1;
-  el.innerHTML=`<div class="row h100" style="gap:14px"><div class="f1 vh" style="position:relative"></div><div class="f1 col">
-    <div style="display:flex;gap:8px;flex-wrap:wrap">${cap?CS.map((c,i)=>`<button class="btn sm ${i===0?'on':'gh'}" data-c="${i}">${c[0]}</button>`).join('')+'<button class="btn sm sol" id="vdS">⇄ Đảo que đo</button><button class="btn sm" id="vdX">⚡ Xả tụ</button>':RS.map((r,i)=>`<button class="btn sm ${i===ri?'on':'gh'}" data-r="${i}">R${i+1}</button>`).join('')}</div>
-    <div class="note ${cap?'tip':'q'}" style="font-size:17px">${cap?'Thang ×1k hoặc ×10k. Tụ tốt: kim vọt lên rồi trả về ∞. Đảo que: kim vọt mạnh hơn vì tụ đã được nạp.':'Đọc giá trị trên vạch Ω rồi nhân với hệ số thang. Nhớ <b>chỉnh 0 Ω</b> trước khi đo!'}</div>
-    <div class="card" style="text-align:center;margin-top:auto"><div class="sm">${cap?'Linh kiện đang đo':'Điện trở đang đo'}</div><div class="cmp" style="height:${cap?160:110}px;margin-top:6px"></div><div class="cn tx" style="font-size:20px"></div></div></div></div>`;
-  const vh=$('.vh',el);const m=VOM(vh,{mode:'ohm',ri:cap?2:1,h:'78%',funcs:['ohm','dcv']});const pr=Probes(el);pr.setMeter(m);
+  // vị trí que đo (đo điện trở): 'off' = để trên giá, 'short' = chập 2 que, 'res' = đặt vào 2 đầu điện trở
+  let ps=cap?'res':'off',zDone={},done4=false,hold=0,ev=null,evT=-9,evC='bad',tNow=0,lastM='off',lastR=1,stKey='';
+  const zoneHTML=`<div class="pzr"><div class="pz" data-ps="off"><span>🪝 Giá để que</span><div class="an" style="gap:44px"><i class="pkB"></i><i class="pkR"></i></div></div><div class="pz" data-ps="short"><span>⚡ Chỗ chập que</span><div class="an" style="gap:4px"><i class="shB"></i><i class="shR"></i></div></div></div>`;
+  el.innerHTML=cap?`<div class="row h100 vomP" style="gap:14px"><div class="f1 vh" style="position:relative"></div><div class="f1 col">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${CS.map((c,i)=>`<button class="btn sm ${i===0?'on':'gh'}" data-c="${i}">${c[0]}</button>`).join('')}<button class="btn sm sol" id="vdS">⇄ Đảo que đo</button><button class="btn sm" id="vdX">⚡ Xả tụ</button></div>
+    <div class="note tip" style="font-size:17px">Thang ×1k hoặc ×10k. Tụ tốt: kim vọt lên rồi trả về ∞. Đảo que: kim vọt mạnh hơn vì tụ đã được nạp.</div>
+    <div class="card" style="text-align:center;margin-top:auto"><div class="sm">Linh kiện đang đo</div><div class="cmp" style="height:160px;margin-top:6px"></div><div class="cn tx" style="font-size:20px"></div></div></div></div>`
+   :`<div class="row h100 vomP" style="gap:14px"><div class="f1 vh" style="position:relative"></div><div class="f1 col" style="gap:8px;min-width:0">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${RS.map((r,i)=>`<button class="btn sm ${i===ri?'on':'gh'}" data-rs="${i}">R${i+1}</button>`).join('')}</div>
+    <div class="seg vP"><button data-ps="off">🪝 Tháo que</button><button data-ps="short">⚡ Chập que</button><button data-ps="res">📏 Gắn vào R</button></div>
+    <ol class="vSt">${STEPS.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol>
+    <div class="vN"></div>
+    <div class="card" style="text-align:center;margin-top:auto;padding-bottom:50px"><div class="sm">Điện trở đang đo <span class="xs">(bấm vào để gắn que)</span></div><div class="cmp" style="height:96px;margin-top:4px;cursor:pointer"></div><div class="cn tx" style="font-size:18px"></div>${zoneHTML}</div></div></div>`;
+  const vh=$('.vh',el);
+  const m=VOM(vh,cap?{mode:'ohm',ri:2,h:'78%',funcs:['ohm','dcv']}:{mode:'off',ri:1,h:'78%',funcs:['off','ohm','dcv'],zeroKnob:true,
+    onKnob:()=>{if(ps!=='short')warn('⚠ <b>Sai quy trình:</b> phải <b>chập 2 que đo</b> rồi mới xoay núm 0Ω ADJ (chỉnh khi que hở là chỉnh mò).');},
+    onChange:a=>{if(ps==='res'&&(a.mode!==lastM||a.ri!==lastR))warn('⚠ <b>Sai quy trình:</b> phải <b>tháo que</b> khỏi linh kiện trước khi xoay chuyển mạch thang đo.');lastM=a.mode;lastR=a.ri;}});
+  const pr=Probes(el);pr.setMeter(m);
+  function warn(t,c){ev=t;evT=tNow;evC=c||'bad';}
+  function place(){if(cap){pr.set('black',$(pol>0?'.ta':'.tb',el));pr.set('red',$(pol>0?'.tb':'.ta',el));return;}
+    const A={off:['.pkB','.pkR'],short:['.shB','.shR'],res:['.ta','.tb']}[ps];pr.set('black',$(A[0],el));pr.set('red',$(A[1],el));
+    $$('[data-ps]',el).forEach(b=>b.classList.toggle('on',b.dataset.ps===ps));}
   function comp(){if(cap){const c=CS[ci];$('.cmp',el).innerHTML='';const d=h('div',{style:'height:100%'});$('.cmp',el).appendChild(d);d.innerHTML=`<svg viewBox="0 0 200 160" class="svgw"><rect x="70" y="10" width="60" height="100" rx="8" fill="#1f3d8f"/><rect x="70" y="10" width="14" height="100" fill="#d7dde6"/><text x="77" y="40" font-size="14" font-weight="900">−</text><text x="77" y="70" font-size="14" font-weight="900">−</text><ellipse cx="100" cy="10" rx="30" ry="6" fill="#cfd6df"/><line class="pa" x1="88" y1="110" x2="88" y2="150" stroke="#cbd5e1" stroke-width="4"/><line class="pb" x1="112" y1="110" x2="112" y2="150" stroke="#cbd5e1" stroke-width="4"/><circle class="ta" cx="88" cy="150" r="5" fill="#cbd5e1"/><circle class="tb" cx="112" cy="150" r="5" fill="#cbd5e1"/><text x="140" y="70" fill="#e5e7eb" font-size="14">${si(c[1],'F',2)}</text></svg>`;$('.cn',el).textContent=c[0];}
     else{const r=RS[ri];$('.cmp',el).innerHTML=`<div style="height:100%;position:relative">${resSVG(r[0],{w:420,h:110,id:'vd'})}<i class="ta" style="position:absolute;left:3%;top:50%;width:8px;height:8px"></i><i class="tb" style="position:absolute;right:3%;top:50%;width:8px;height:8px"></i></div>`;$('.cn',el).innerHTML='Đọc vòng màu rồi kiểm chứng bằng đồng hồ';}
-    pr.set('black',$(pol>0?'.ta':'.tb',el));pr.set('red',$(pol>0?'.tb':'.ta',el));}
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&!b.closest('.vomw')){ri=+b.dataset.r;$$('[data-r]',el).forEach(x=>{if(!x.closest('.vomw'))x.classList.toggle('on',x===b),x.classList.toggle('gh',x!==b);});comp();}
+    place();}
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('[data-rs]');if(b){ri=+b.dataset.rs;$$('[data-rs]',el).forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('gh',x!==b);});
+      if(ps==='res'){ps='off';warn('ℹ Đã tháo que để thay điện trở – gắn lại que vào điện trở mới.','tip');}done4=false;hold=0;comp();return;}
+    const q=e.target.closest('[data-ps]');if(q){ps=q.dataset.ps;hold=0;place();return;}
+    if(!cap&&e.target.closest('.cmp')){ps='res';hold=0;place();return;}
     const c=e.target.closest('[data-c]');if(c){ci=+c.dataset.c;Vc=0;$$('[data-c]',el).forEach(x=>{x.classList.toggle('on',x===c);x.classList.toggle('gh',x!==c);});comp();}
     if(e.target.id==='vdS'){pol=-pol;comp();}if(e.target.id==='vdX'){Vc=0;U.toast('Đã xả tụ');}});
   comp();
-  U.anim(el,(t,dt)=>{m.update(dt,q=>{if(q.type==='aohm'){if(!cap)return q.E/(q.Rin+RS[ri][1]);const c=CS[ci];const v=pol*Vc;const I=(q.E-v)/q.Rin;// I chạy vào cực A (đen)
+  /* theo dõi quy trình đo điện trở */
+  const RN=i=>VF.ohm.r[i][1];
+  function proc(dt){
+    const md=m.mode,ohm=md==='ohm',zOK=ohm&&Math.abs(m.k-1)<=.007,f=m.f;
+    if(ps==='short'&&zOK)zDone[m.ri]=true;
+    const zeroed=zOK&&!!zDone[m.ri];
+    if(ps==='res'&&zeroed&&f>.2&&f<.8){hold+=dt;if(hold>.8)done4=true;}else hold=0;
+    const ok=[ohm||done4,zeroed||done4,ps==='res'||done4,done4,done4&&ps==='off'&&md==='off'];
+    const cur=ok.indexOf(false);
+    let t='',c='';
+    if(ev&&tNow-evT<4.5){t=ev;c=evC;}
+    else if(ps==='res'&&!ohm){t=md==='off'?'⚠ Đồng hồ đang ở <b>OFF</b> – xoay chuyển mạch về thang Ω để đo điện trở.':'⚠ Đang ở thang <b>DCV</b> – phải chuyển về thang Ω mới đo được điện trở.';c='bad';}
+    else if(ps==='res'&&!zeroed){t=`⚠ <b>Chưa chỉnh 0 Ω</b> ở thang ${RN(m.ri)} → kết quả đo bị sai. Tháo que, chập 2 que và chỉnh 0 Ω trước khi đo.`;c='bad';}
+    else if(ps==='short'&&!ohm){t='👉 Xoay chuyển mạch về thang Ω rồi mới chỉnh 0 Ω.';c='tip';}
+    else if(ps==='short'&&!zOK){t=`👉 Giữ 2 que chập nhau, xoay núm <b>0Ω ADJ</b> (◀ ▶, kéo hoặc lăn chuột trên núm) cho kim trùng vạch <b>0 Ω</b> bên phải.`;c='tip';}
+    else if(ps==='short'){t='✔ Kim đã về đúng 0 Ω. Tách 2 que ra, đặt vào 2 đầu điện trở.';c='ok';}
+    else if(ps==='res'&&f<=.2){t='⚠ Kim lệch quá ít (gần ∞) → khó đọc. Tháo que, chuyển lên <b>thang lớn hơn</b> rồi chỉnh 0 Ω lại.';c='tip';}
+    else if(ps==='res'&&f>=.8){t='⚠ Kim lệch gần hết (gần 0 Ω) → khó đọc. Tháo que, chuyển xuống <b>thang nhỏ hơn</b> rồi chỉnh 0 Ω lại.';c='tip';}
+    else if(ps==='res'){t=done4?'✔ Đọc số trên vạch Ω rồi nhân với hệ số thang. Đo xong: tháo que, xoay về OFF.':'Giữ que ổn định, đọc số chỉ trên vạch Ω…';c='ok';}
+    else if(done4&&md!=='off'){t='👉 Đo xong: xoay chuyển mạch về <b>OFF</b> để tránh hết pin và bảo vệ đồng hồ.';c='tip';}
+    else if(done4){t='✔ Hoàn thành đúng quy trình! Chọn điện trở khác để luyện tiếp.';c='ok';}
+    else if(!ohm){t='👉 Bắt đầu: xoay chuyển mạch về thang Ω (×1, ×10, ×1k, ×10k).';c='tip';}
+    else if(!zeroed){t=`👉 Chập 2 que đo để chỉnh 0 Ω cho thang ${RN(m.ri)}.`;c='tip';}
+    else{t='👉 Đã chỉnh 0 Ω – gắn 2 que vào 2 đầu điện trở.';c='tip';}
+    const key=ok.join()+cur+'|'+c+t;if(key===stKey)return;stKey=key;
+    $$('.vSt li',el).forEach((li,i)=>{li.classList.toggle('ok',ok[i]);li.classList.toggle('cur',i===cur);});
+    const n=$('.vN',el);n.className='vN '+c;n.innerHTML=t;}
+  U.anim(el,(t,dt)=>{tNow+=dt;m.update(dt,q=>{if(q.type==='aohm'){if(!cap)return ps==='short'?q.E/q.Rin:ps==='res'?q.E/(q.Rin+RS[ri][1]):0;const c=CS[ci];
         let n=8;for(let k=0;k<n;k++){const ic=(q.E-pol*Vc)/q.Rin;const il=Vc/c[2];Vc+=pol*(ic-pol*il)*(dt/n)/c[1];}return c[2]<5?q.E/(q.Rin+c[2]):(q.E-pol*Vc)/q.Rin+0;}
-      return 0;});pr.draw();});
+      return 0;});if(!cap)proc(dt);pr.draw();});
+  el._vd={get ps(){return ps},setPs(v){ps=v;place();},meter:m,get done(){return done4},zDone};
   return {show(){setTimeout(()=>pr.draw(),100);}};
 };
 })();
